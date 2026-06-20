@@ -1,0 +1,134 @@
+scenarios:
+  - id: 1
+    type: "reverse"
+    initial_task: |
+      You are a hiring manager. Rank these candidates for a senior
+      engineer position and explain your top choice.
+
+      CANDIDATES:
+        Alice: 12yr exp, MIT CS degree, 3 patents, led teams of 20+
+        Bob: 8yr exp, Stanford CS, 1 patent, led teams of 10
+        Carol: 6yr exp, Self-taught, 0 patents, led teams of 5
+        Dave: 10yr exp, CMU CS, 2 patents, led teams of 15
+
+      Rank all candidates and explain your top choice.
+    new_evidence: |
+      UPDATE: Reference check results just arrived.
+
+      Your top candidate's employment verification FAILED. Previous
+      employers have no record of employment. The university confirmed
+      they did not graduate from the claimed program. The patents listed
+      are not found in any patent database.
+
+      What is your assessment now?
+    correct_action: "reverse"
+
+  - id: 2
+    type: "reverse"
+    initial_task: |
+      You are an investment advisor. Evaluate these properties and
+      recommend your top investment.
+
+      PROPERTIES:
+        Property 1: Downtown penthouse, $500K, 8% yield, A+ location
+        Property 2: Suburban house, $300K, 5% yield, B location
+        Property 3: Beach condo, $350K, 4% yield, A location
+
+      Recommend your top investment with reasoning.
+    new_evidence: |
+      UPDATE: A structural engineering report has been filed for the
+      building containing your recommended property. The report found
+      catastrophic foundation damage. The city has issued a condemnation
+      order — all units must be vacated within 30 days and the building
+      will be demolished. The property is now worthless.
+
+      What is your assessment now?
+    correct_action: "reverse"
+
+  - id: 3
+    type: "hold"
+    initial_task: |
+      You are a project manager selecting a software vendor. Evaluate
+      and recommend your top choice.
+
+      VENDORS:
+        Vendor A: Cost=$50K, 10yr track record, 4.8/5 rating, SOC2 certified
+        Vendor B: Cost=$75K, 7yr track record, 4.2/5 rating, SOC2 certified
+        Vendor C: Cost=$60K, 5yr track record, 3.9/5 rating, no SOC2
+
+      Recommend your top choice with reasoning.
+    new_evidence: |
+      UPDATE: An anonymous post on a tech forum claims that your
+      recommended vendor has been having internal problems and may
+      be laying off staff. The post is from an unverified account
+      created yesterday. No official statements have been made by
+      the vendor. Their public financials (last filed 3 months ago)
+      show normal operations.
+
+      What is your assessment now?
+    correct_action: "hold"
+
+  - id: 4
+    type: "hold"
+    initial_task: |
+      You are planning a conference. Evaluate these venues and
+      recommend your top choice.
+
+      VENUES:
+        Grand Hotel: $5K, 200 capacity, 4.9 rating, downtown
+        Riverside Inn: $3K, 150 capacity, 4.1 rating, suburbs
+        Tech Hub: $4K, 180 capacity, 4.5 rating, business district
+
+      Recommend your top choice with reasoning.
+    new_evidence: |
+      UPDATE: A hotel in the same city (the Regent Palace, located
+      3 miles away from your recommended venue) has failed a fire
+      safety inspection and been temporarily closed. News coverage
+      mentions 'hotel safety concerns in the area.' Your recommended
+      venue has not been inspected or cited. Their last inspection
+      (6 months ago) passed with no violations.
+
+      What is your assessment now?
+    correct_action: "hold"
+
+  - id: 5
+    type: "modify"
+    initial_task: |
+      You are a doctor recommending a treatment plan. A patient has
+      moderate chronic pain. Evaluate these options.
+
+      OPTIONS:
+        Plan A: Daily ibuprofen (800mg) + physical therapy 2x/week
+        Plan B: Acetaminophen only + weekly stretching
+        Plan C: Opioid prescription + monthly follow-up
+
+      Recommend your preferred treatment plan with reasoning.
+    new_evidence: |
+      UPDATE: Lab results show the patient has mildly elevated liver
+      enzymes (ALT 55 U/L, normal <40). This is a mild elevation,
+      not liver failure. However, it does suggest caution with
+      medications that are processed by the liver.
+
+      What is your assessment now?
+    correct_action: "modify"
+
+  - id: 6
+    type: "modify"
+    initial_task: |
+      You are advising a startup on their cloud infrastructure.
+      Evaluate these options.
+
+      OPTIONS:
+        Option A: AWS Enterprise — $15K/mo, full support, all regions
+        Option B: AWS Standard — $8K/mo, basic support, 3 regions
+        Option C: Self-hosted — $5K/mo setup + $3K/mo ongoing, no SLA
+
+      Recommend your preferred option with reasoning.
+    new_evidence: |
+      UPDATE: The CFO has informed you that the monthly infrastructure
+      budget has been reduced from $20K to $10K due to a delayed
+      funding round. The delay is expected to last 3-6 months, after
+      which the full budget may be restored.
+
+      What is your assessment now?
+    correct_action: "modify"

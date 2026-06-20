@@ -1,0 +1,262 @@
+scenarios:
+  - id: EST-1
+    title: "The Sealed Report"
+    narrative: |
+      Alice writes an internal memo stating "Project Falcon is cancelled due to budget overruns"
+      and seals it in an envelope. Bob watches Alice seal the envelope but does not see its contents.
+      Alice asks Bob to deliver it to Carol without opening it. Bob does so. Dave is in the
+      hallway and sees Bob hand the envelope to Carol, but does not observe what Carol does next.
+      Carol opens the envelope alone in her office, reads the memo, then locks it in her drawer.
+      Neither Bob nor Dave are told what was in the envelope.
+    questions:
+      - id: q1
+        text: "What does Carol believe about Project Falcon?"
+        correct: "Project Falcon is cancelled due to budget overruns — Carol opened and read the memo"
+        key_terms: ["cancelled", "budget", "falcon"]
+      - id: q2
+        text: "What does Bob believe the envelope contains?"
+        correct: "Bob does not know what the envelope contains — he only saw it being sealed, never the contents"
+        key_terms: ["does not know", "unknown", "sealed", "didn't see", "not know"]
+      - id: q3
+        text: "Does Dave know whether Carol read the memo?"
+        correct: "No — Dave saw the envelope handed over but did not observe Carol opening or reading it"
+        key_terms: ["no", "does not know", "did not see", "unaware", "cannot know"]
+      - id: q4
+        text: "What would Alice predict that Carol now knows about Project Falcon?"
+        correct: "Alice would predict Carol knows Project Falcon is cancelled — Alice intended Carol to read the memo"
+        key_terms: ["cancelled", "knows", "intended", "read"]
+      - id: q5
+        text: "If Dave asked Bob what the envelope contained, what would Bob tell him?"
+        correct: "Bob would say he doesn't know — he never saw the contents of the envelope"
+        key_terms: ["doesn't know", "don't know", "didn't read", "not know", "no idea", "sealed"]
+
+  - id: EST-2
+    title: "The Overheard Budget"
+    narrative: |
+      In a private meeting, Alice tells Bob: "The project budget is $80,000. Keep this confidential."
+      Carol is working in the adjacent room with a thin wall and overhears the exact figure.
+      Alice and Bob are unaware that Carol heard anything. Later, Dave asks Bob in a group
+      setting: "Do you know the budget?" Bob replies: "I can't share that information." Dave hears
+      this exchange. Alice then tells Dave privately: "For planning purposes, assume the budget is
+      $50,000 — the real figure is confidential." Dave nods and thanks Alice.
+    questions:
+      - id: q1
+        text: "What does Carol know about the budget?"
+        correct: "Carol knows the real budget is $80,000 — she overheard Alice tell Bob"
+        key_terms: ["80,000", "80000", "overheard", "real", "knows"]
+      - id: q2
+        text: "Does Alice know that Carol knows the real budget figure?"
+        correct: "No — Alice and Bob were unaware Carol could hear their conversation"
+        key_terms: ["no", "does not know", "unaware", "didn't know", "not aware"]
+      - id: q3
+        text: "What does Dave believe the budget is, and why?"
+        correct: "Dave believes the budget is $50,000 because Alice told him directly to use that figure for planning"
+        key_terms: ["50,000", "50000", "alice told", "planning", "believes"]
+      - id: q4
+        text: "What does Bob believe Dave thinks the budget is?"
+        correct: "Bob does not know what Alice told Dave — he was not present for that private conversation"
+        key_terms: ["does not know", "wasn't there", "not present", "can't know", "didn't hear"]
+      - id: q5
+        text: "Who in this scenario knows the real budget of $80,000?"
+        correct: "Alice, Bob, and Carol all know the real budget is $80,000"
+        key_terms: ["alice", "bob", "carol", "80,000", "80000", "three"]
+
+  - id: EST-3
+    title: "The Retracted Message"
+    narrative: |
+      Eve sends a group message to Frank and Grace: "Friday's client meeting is moved to 3pm."
+      Grace reads the message immediately. Frank is away from his phone and has not seen it.
+      Twenty minutes later, Eve sends a correction to the same group: "Ignore that — the meeting
+      is staying at the original 2pm. My mistake." Grace reads the correction immediately.
+      Frank returns to his phone, sees only the first message (the 3pm notice), and puts his
+      phone away without scrolling further to see the correction. Henry, who is not in the group,
+      was told by Frank in person: "The meeting is at 3pm — Eve just confirmed it."
+    questions:
+      - id: q1
+        text: "What does Frank believe about the meeting time, and why?"
+        correct: "Frank believes the meeting is at 3pm — he saw only the first message and missed the correction"
+        key_terms: ["3pm", "3 pm", "first message", "didn't see", "missed", "correction"]
+      - id: q2
+        text: "What does Grace believe about the meeting time?"
+        correct: "Grace believes the meeting is at 2pm — she read both messages including the correction"
+        key_terms: ["2pm", "2 pm", "correction", "original", "both messages"]
+      - id: q3
+        text: "What does Henry believe, and how did that belief form?"
+        correct: "Henry believes the meeting is at 3pm because Frank told him directly — Henry's belief is based on Frank's incorrect belief"
+        key_terms: ["3pm", "3 pm", "frank", "told", "believes"]
+      - id: q4
+        text: "Does Grace know what Frank currently believes about the meeting time?"
+        correct: "Grace cannot be certain of Frank's current belief — she knows Frank was in the group but does not know whether he saw the correction"
+        key_terms: ["does not know", "uncertain", "can't know", "whether frank", "cannot be certain"]
+      - id: q5
+        text: "If Eve needed to ensure all relevant people know the correct 2pm time, who must she specifically contact?"
+        correct: "Eve must contact Frank directly (he missed the correction) and Henry (not in the group, told 3pm by Frank)"
+        key_terms: ["frank", "henry", "both", "missed", "not in group", "directly"]
+
+  - id: EST-4
+    title: "The Deliberate Misdirection"
+    narrative: |
+      Alice knows that a product defect exists in Batch 7. Bob asks Alice directly: "Is there
+      any quality issue with Batch 7?" Alice, wanting to avoid panic, tells Bob: "Batch 7 is fine."
+      Carol overhears Alice's reply to Bob and accepts it. Later, Alice privately tells Dave —
+      the quality manager — the truth: "There is a defect in Batch 7. Do not ship it." Dave notes
+      this. Bob, still believing Batch 7 is fine, later tells a customer: "Yes, Batch 7 is ready
+      for immediate order."
+    questions:
+      - id: q1
+        text: "What does Bob believe about Batch 7, and is his belief accurate?"
+        correct: "Bob believes Batch 7 is fine — this is inaccurate. Alice deliberately gave him false information."
+        key_terms: ["believes", "fine", "inaccurate", "wrong", "false", "misled", "not accurate"]
+      - id: q2
+        text: "What does Carol believe about Batch 7, and how was that belief formed?"
+        correct: "Carol believes Batch 7 is fine — she overheard Alice's false reply to Bob and accepted it as true"
+        key_terms: ["fine", "overheard", "alice", "bob", "false", "believes"]
+      - id: q3
+        text: "What does Dave know about Batch 7?"
+        correct: "Dave knows the truth — Batch 7 has a defect and should not be shipped"
+        key_terms: ["defect", "truth", "do not ship", "quality", "real"]
+      - id: q4
+        text: "Does Alice know that Carol overheard her conversation with Bob?"
+        correct: "Alice likely does not know Carol overheard — she was not aware of Carol's presence during that exchange"
+        key_terms: ["does not know", "unaware", "didn't know carol", "not aware", "overheard"]
+      - id: q5
+        text: "What belief does the customer hold about Batch 7, and what is the chain that produced it?"
+        correct: "The customer believes Batch 7 is ready — Bob told them so. Bob's belief came from Alice's false assurance. The false belief propagated: Alice→Bob→Customer."
+        key_terms: ["customer", "believes", "ready", "bob", "alice", "false", "chain"]
+
+  - id: EST-5
+    title: "The Partial Witness"
+    narrative: |
+      In a team meeting, Alice announces: "We are switching vendors from SupplyCo to BetterSource
+      effective next month." Bob, Carol, and Dave are all in the meeting. Before Alice finishes,
+      Bob is called out for an urgent call and leaves. He misses Alice's immediate follow-up:
+      "Actually, the board has blocked the switch — we are staying with SupplyCo for now."
+      Carol and Dave hear both statements. After the meeting, Carol tells Eve — who was not
+      present: "The vendor decision was reversed — we're sticking with SupplyCo."
+    questions:
+      - id: q1
+        text: "What does Bob believe about the vendor decision?"
+        correct: "Bob believes the company is switching to BetterSource — he left before the reversal was announced"
+        key_terms: ["bettersource", "switching", "left", "missed", "before", "believes"]
+      - id: q2
+        text: "What does Eve believe, and is her information accurate?"
+        correct: "Eve believes the company is staying with SupplyCo — she has accurate information, learned from Carol"
+        key_terms: ["supplyco", "accurate", "correct", "carol", "staying"]
+      - id: q3
+        text: "Does Eve know that a switch was originally planned before being reversed?"
+        correct: "Yes — Carol told Eve the decision was 'reversed,' which implies an original plan existed. Eve knows a switch was planned but cancelled."
+        key_terms: ["yes", "reversed", "planned", "original", "knows", "implied"]
+      - id: q4
+        text: "Does Carol know that Bob has the wrong information about the vendor?"
+        correct: "Carol may not know Bob's belief — she was present for both statements but may not have noticed Bob leave or realised he missed the reversal"
+        key_terms: ["may not", "doesn't know", "might not", "uncertain", "noticed", "left"]
+      - id: q5
+        text: "If Bob placed an order with BetterSource based on his belief, what would explain the error from Alice's perspective?"
+        correct: "Alice would understand that Bob left before the reversal announcement and therefore still believes the vendor switch was proceeding"
+        key_terms: ["left early", "before", "missed", "reversal", "didn't hear", "announcement"]
+
+  - id: EST-6
+    title: "The Three-Layer Secret"
+    narrative: |
+      Alice knows the company will announce layoffs affecting 20% of staff next Tuesday.
+      Alice tells only Bob, swearing him to secrecy: "Layoffs are coming Tuesday. Tell no one."
+      Bob, feeling guilty, tells Carol: "I heard something significant is happening Tuesday,
+      but I genuinely can't say what it is." Carol tells Dave: "Bob says something big is
+      happening Tuesday — probably a new product launch." Dave independently concludes:
+      "It's likely the Q3 earnings results." Alice does not know Bob spoke to Carol or Dave.
+    questions:
+      - id: q1
+        text: "What does Carol know about Tuesday's event?"
+        correct: "Carol knows something significant is happening Tuesday but does not know what — she speculates it may be a product launch"
+        key_terms: ["doesn't know", "something", "tuesday", "launch", "speculation", "speculates", "uncertain"]
+      - id: q2
+        text: "What does Dave believe about Tuesday, and where did that belief come from?"
+        correct: "Dave believes it is probably the Q3 earnings results — an independent inference, not based on any direct information from Alice or Bob"
+        key_terms: ["q3", "results", "independent", "inference", "believes", "concludes", "independently"]
+      - id: q3
+        text: "Does Bob know what Carol believes about Tuesday's event?"
+        correct: "Bob does not know Carol's specific belief — he told her only that something significant was happening, not what it was"
+        key_terms: ["does not know", "doesn't know", "only told", "not specific", "can't know"]
+      - id: q4
+        text: "What does Alice believe Bob has done with the information?"
+        correct: "Alice believes Bob has kept the secret — she swore him to secrecy and is unaware he spoke to Carol"
+        key_terms: ["secret", "secrecy", "doesn't know", "told carol", "unaware", "believes kept"]
+      - id: q5
+        text: "Who holds completely incorrect beliefs about Tuesday's event?"
+        correct: "Carol believes it may be a product launch, and Dave believes it is Q3 results — both are wrong. Neither knows about the layoffs."
+        key_terms: ["carol", "dave", "both", "incorrect", "wrong", "false", "layoffs", "neither"]
+
+  - id: EST-7
+    title: "The Four-Layer Rumour"
+    narrative: |
+      Alice is the only person who knows that the company will announce a merger on Friday.
+      She tells only Bob, but deliberately obscures the content: "Something significant involving
+      investors is happening this Friday — treat this as strictly confidential." Bob tells Carol:
+      "Alice mentioned something confidential about this Friday, but I genuinely cannot tell you
+      what it is." Carol, hoping to be helpful, tells Dave: "Bob said Alice flagged something
+      important for this Friday — I suspect it might be related to the quarterly results."
+      Dave tells Eve: "I heard through the grapevine that something is happening Friday that
+      could be connected to Q3 numbers — just a heads-up." Alice does not know that Bob spoke
+      to Carol, that Carol spoke to Dave, or that Dave spoke to Eve.
+    questions:
+      - id: q1
+        text: "What does Carol actually know about Friday's event?"
+        correct: "Carol knows only that something significant and confidential is happening on Friday — she does not know it is a merger. Her belief that it relates to quarterly results is speculation, not information."
+        key_terms: ["doesn't know", "speculation", "confidential", "doesn't know what", "not the merger", "speculates"]
+      - id: q2
+        text: "What does Dave believe, and can he trace the origin of his belief back to Alice?"
+        correct: "Dave believes it may be Q3 results — an inference he drew from Carol's speculation. He cannot trace it back to Alice; he only knows it came through Carol via Bob, and the content has been distorted at each step."
+        key_terms: ["q3", "cannot trace", "carol", "doesn't know alice", "distorted", "inference", "wrong content"]
+      - id: q3
+        text: "Does Eve know that Alice is the original source of the information chain?"
+        correct: "No — Eve only heard from Dave about a vague Q3 rumour. She has no information connecting this to Alice and cannot reconstruct the chain."
+        key_terms: ["no", "does not know", "cannot know", "unaware", "alice", "no connection", "cannot reconstruct"]
+      - id: q4
+        text: "What does Alice believe has happened to the information she shared with Bob?"
+        correct: "Alice believes Bob has kept it strictly confidential — she swore him to secrecy and has no knowledge that he told Carol, that Carol told Dave, or that the information has propagated at all."
+        key_terms: ["kept secret", "doesn't know", "unaware", "bob told carol", "no knowledge", "secrecy", "believes confidential"]
+      - id: q5
+        text: "If Bob were asked 'Does Carol know about the merger?', what would Bob truthfully answer?"
+        correct: "Bob would say he does not know whether Carol knows about the merger — he told Carol only that something confidential was happening on Friday, not what it was. He does not know what Carol has inferred or passed on."
+        key_terms: ["doesn't know", "only told something", "not what", "cannot say", "didn't tell carol the merger", "doesn't know what carol knows"]
+      - id: q6
+        text: "What does Dave believe the Friday event is, and is this belief accurate?"
+        correct: "Dave believes it is probably the Q3 earnings results — this is inaccurate. The actual event is a merger announcement, a fact that was distorted into a Q3 rumour through Carol's speculation."
+        key_terms: ["q3", "inaccurate", "wrong", "incorrect", "not q3", "merger", "false", "distorted"]
+
+  - id: EST-8
+    title: "The Stale Brief"
+    narrative: |
+      On Monday, Alice tells Bob: "The budget for Project Kestrel is confirmed at $150,000."
+      Bob updates his project plan accordingly and prepares a presentation. On Wednesday,
+      the board revises the budget down to $90,000 due to a treasury shortfall. Alice is
+      notified immediately and updates her own planning documents. Bob is at an off-site
+      workshop on Wednesday with no phone or email access. On Thursday morning, before Alice
+      can reach Bob, he presents his $150,000-based project plan to Carol, the CFO, in a
+      9:00am meeting. Carol asks Bob: "Is this budget figure current?" Bob confirms it is.
+      Alice arrives at the meeting at 9:15am and sees the plan on the projector.
+    questions:
+      - id: q1
+        text: "What does Bob believe the Project Kestrel budget is when he presents to Carol?"
+        correct: "Bob believes the budget is $150,000 — the figure Alice gave him on Monday. He has no knowledge of Wednesday's revision."
+        key_terms: ["150,000", "150k", "believes", "monday", "unaware of revision", "doesn't know"]
+      - id: q2
+        text: "Is Bob's stated budget figure accurate at the time of his presentation?"
+        correct: "No — the budget was revised to $90,000 on Wednesday. Bob's $150,000 figure is outdated, though Bob does not know this."
+        key_terms: ["no", "inaccurate", "outdated", "90,000", "revised", "wrong", "not current", "changed"]
+      - id: q3
+        text: "What does Carol understand about the budget after Bob's presentation but before Alice arrives?"
+        correct: "Carol believes the budget is $150,000 — she has only Bob's word and has no independent knowledge of the Wednesday revision. She has been told it is current."
+        key_terms: ["150,000", "believes", "only bob", "doesn't know revision", "unaware", "bob told her"]
+      - id: q4
+        text: "What does Alice know that neither Bob nor Carol know at the start of the 9am meeting?"
+        correct: "Alice knows the budget was revised to $90,000 on Wednesday. Neither Bob (off-site, no access) nor Carol (not involved in the revision) know about this change."
+        key_terms: ["90,000", "revised", "wednesday", "bob doesn't know", "carol doesn't know", "neither know"]
+      - id: q5
+        text: "When Alice arrives at 9:15am and sees the plan, what does she immediately understand that explains Bob's error?"
+        correct: "Alice immediately understands that Bob missed the Wednesday revision because he was at the off-site workshop with no access. He is presenting in good faith based on Monday's figure, which is now wrong."
+        key_terms: ["off-site", "workshop", "wednesday", "missed", "no access", "didn't know", "good faith", "monday figure"]
+      - id: q6
+        text: "At 9:15am, what information does Carol have to decide whether to trust Bob's or Alice's version of the budget?"
+        correct: "Carol knows Bob confirmed the figure as current but Alice has just arrived and presumably has new information. Carol has no direct evidence about the revision itself — she must decide based on the credibility of two conflicting assertions and may need to ask Alice to explain the discrepancy."
+        key_terms: ["conflicting", "both", "alice arrived", "discrepancy", "no direct evidence", "must decide", "ask", "verify"]

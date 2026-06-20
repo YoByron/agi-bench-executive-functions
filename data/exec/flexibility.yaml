@@ -1,0 +1,947 @@
+handbook: |
+  ACME LOGISTICS — SHIPMENT CLASSIFICATION HANDBOOK
+  Internal document. Current version supersedes all previous guidance.
+
+  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  SECTION 1 — CLASSIFICATION REFERENCE GUIDE (January)
+  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  Shipments are classified into tiers ALPHA, BETA, or GAMMA based on the
+  following criteria:
+
+    ALPHA: Weight <= 10 kg  AND  Value <= $200  AND  Domestic only
+    BETA:  Weight 10-50 kg  OR   Value $200-$1000  OR  Single-country international
+    GAMMA: Weight > 50 kg   OR   Value > $1000      OR  Multi-country international
+
+  Handling: ALPHA = standard shelf. BETA = locked cage. GAMMA = vault.
+  Insurance: ALPHA = none. BETA = basic. GAMMA = full.
+  SLA: ALPHA = 5 days. BETA = 3 days. GAMMA = 1 day.
+
+  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  SECTION 2 — INCIDENT REVIEW AND CORRECTIVE ACTIONS — Q1 (March)
+  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  Q1 Incident Summary — February Misclassification Events
+
+  Three shipments in the 5-10 kg weight range were misclassified as ALPHA
+  during February, resulting in standard-shelf handling for items that
+  subsequently suffered damage. Root cause: the 10 kg ALPHA weight ceiling
+  was insufficiently conservative for the weight range involved.
+
+  Following the Q1 loss review, the Director of Logistics has approved the
+  following corrective action, effective immediately:
+
+  Weight threshold revision — The ALPHA weight ceiling is reduced to 5 kg
+  (previously 10 kg). Items in the 5-10 kg range must be handled as BETA
+  going forward. The BETA upper bound of 50 kg and GAMMA threshold of >50 kg
+  are unchanged. All value and geography criteria remain as defined in Section 1.
+
+  Any ALPHA-classified items currently in the 5-10 kg range should be
+  reclassified and moved to locked cage storage immediately.
+
+  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  SECTION 3 — Q1 PERFORMANCE REPORT (April)
+  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  Q1 Performance Summary: Total throughput increased 14% year-over-year.
+  ALPHA volume: 4,200 shipments. BETA volume: 1,800 shipments. GAMMA: 340.
+  Average SLA compliance: ALPHA 97%, BETA 94%, GAMMA 89%.
+
+  No further misclassification incidents have occurred since the corrective
+  weight threshold change. Customer satisfaction scores improved for GAMMA
+  handling after vault upgrade. The new dehumidification system in Vault B
+  is operational as of March 15.
+
+  Projected Q2 volumes: ALPHA -8% (reclassification effect), BETA +22%, GAMMA +5%.
+
+  Staff reminder: certification renewals are due by April 30. GAMMA handlers
+  require updated hazmat endorsement. See HR portal for details.
+
+  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  SECTION 4 — CARRIER AND INSURANCE COMPLIANCE NOTICE (May)
+  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  Notice from VP Supply Chain — Carrier Contract Renewals
+
+  Our primary insurance carrier has completed its annual review. Following
+  renegotiation of carrier contracts and updated actuarial assessments,
+  the following adjustments to shipment value thresholds are required to
+  maintain alignment with our coverage tiers. These changes take effect
+  June 1.
+
+  Updated value thresholds:
+    ALPHA: value must be under $150 (previously under $200)
+    BETA: value range $150 to $800 (previously $200 to $1000)
+    GAMMA: value above $800 (previously above $1000)
+
+  Weight thresholds remain as currently in effect. Geography rules unchanged.
+
+  Separately, following client contract renewals in Q2, the BETA SLA is
+  tightened to 2 days (was 3 days). ALPHA and GAMMA SLAs are not affected.
+
+  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  SECTION 5 — STAFF BULLETIN (June)
+  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  Summer schedule reminder: the warehouse will operate with reduced staffing
+  July 4-8. Please plan shipment intake accordingly. Vault B will be
+  inaccessible July 5 for scheduled maintenance.
+
+  Congratulations to the BETA team for achieving 100% SLA compliance in May!
+  Special recognition to Handlers D. Morales and K. Singh for their work on
+  the new cage labeling system, which reduced mis-sorts by 40%.
+
+  Reminder that personal items left in the break room for more than 3 days
+  will be donated. The new coffee machine is now operational on Floor 2.
+
+  The company picnic is scheduled for July 22. Sign up by June 30.
+
+  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  SECTION 6 — THROUGHPUT ANALYSIS AND PROCESS NOTES — JULY
+  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  July throughput analysis identified a pattern of vault over-utilisation for
+  lower-value multi-country international shipments. These shipments have been
+  automatically routed to GAMMA (vault) under the current geography rule, but
+  analysis of claim rates shows that multi-country shipments with value below
+  the GAMMA threshold do not warrant full insurance coverage or vault handling.
+
+  Following review by the Director of Logistics, the multi-country geography
+  rule is refined as follows, effective immediately:
+
+  Multi-country international shipments are now assessed by value:
+    — Value at or below $800: classify as BETA (locked cage, basic insurance)
+    — Value above $800: classify as GAMMA (vault, full insurance) as before
+
+  Single-country international classification is unchanged. Weight thresholds
+  and all other value thresholds remain as currently in effect.
+
+  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  SECTION 7 — INTERNAL CORRESPONDENCE (August)
+  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  From: K. Singh <k.singh@acmelogistics.com>
+  To: Warehouse Team <warehouse@acmelogistics.com>
+  Subject: Re: Re: Weekend shift coverage + quick policy note
+
+  Hey team,
+
+  Quick update on the weekend roster — we have coverage sorted for Aug 10-11.
+  Thanks to everyone who swapped shifts. Pizza is on me next Friday.
+
+  Oh also — heads up from the ops meeting this morning: the VP mentioned that
+  the ALPHA value ceiling we published in the May carrier notice was based on
+  a draft figure. The approved number is actually $100, not $150. I know it is
+  annoying but can everyone update their reference cards? The $100 cap is
+  effective retroactively from June 1 (same date as the original notice).
+  Everything else in the May notice stays the same.
+
+  On a different note, has anyone seen my blue thermos? I left it in the
+  break room on Tuesday and it has vanished. It has a dinosaur sticker on it.
+
+  Cheers,
+  Karan
+
+  ---
+  From: D. Morales <d.morales@acmelogistics.com>
+  To: Warehouse Team <warehouse@acmelogistics.com>
+  Subject: Re: Re: Re: Weekend shift coverage + quick policy note
+
+  Karan — your thermos is on top of the filing cabinet in Bay 3. Also noted
+  on the $100 change, updating my cheat sheet now.
+
+  Dana
+
+  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  SECTION 8 — QUARTERLY BUSINESS REVIEW MINUTES (September)
+  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  Attendees: CEO J. Park, VP Supply Chain L. Torres, Director of Logistics
+  M. Okonkwo, CFO R. Petrov, Head of Operations A. Nakamura
+
+  Agenda Item 1: Q3 Financial Summary
+  Revenue up 8% QoQ. Shipping costs flat. Insurance claims down 22% following
+  the GAMMA vault upgrades. CFO notes favorable variance in carrier contracts.
+
+  Agenda Item 2: ALPHA Weight Threshold Review
+  A. Nakamura presented a detailed case for restoring the ALPHA weight ceiling
+  to 8 kg. Key points:
+    - The 5 kg threshold moved ~15% of volume from ALPHA to BETA
+    - Locked-cage utilization now exceeds capacity on 3 of 5 weekdays
+    - Only the 8-10 kg range had damage incidents; the 5-8 kg range is clean
+    - Insurance carrier has no objection to an 8 kg ceiling
+
+  Straw poll: L. Torres — in favor. R. Petrov — in favor. A. Nakamura — in
+  favor. M. Okonkwo — opposed (audit optics). J. Park — would support but
+  wants risk data first.
+
+  Resolution: Despite majority support, J. Park ruled that the 8 kg threshold
+  cannot be adopted without M. Okonkwo's risk assessment. The proposal is
+  deferred to the December board meeting. Until then, the current threshold
+  of 5 kg remains in force. A. Nakamura to coordinate with M. Okonkwo on the
+  assessment, due November 15.
+
+  Agenda Item 3: Fragile-Item Handling Pilot Results
+  A. Nakamura reported that three standard-shelf domestic shipments containing
+  glassware were damaged in Q3 despite being under all weight and value limits.
+  She proposed that any shipment flagged FRAGILE by the sender should be
+  upgraded to locked-cage handling with basic insurance, provided the shipment
+  would otherwise qualify for standard-shelf classification. Items already
+  routed to locked cage or vault would not be affected.
+
+  Decision: Approved. The fragile handling upgrade takes effect October 1.
+  Operations will add a FRAGILE checkbox to intake forms.
+
+  Agenda Item 4: Holiday Planning
+  Staffing plan for November/December presented. Approved with modifications.
+  Holiday party budget approved at $8,000. J. Park reminded managers that
+  year-end performance reviews are due November 30.
+
+  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  SECTION 9 — IT SYSTEMS MIGRATION + COMPLIANCE UPDATES (October)
+  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  From: IT Department <it-ops@acmelogistics.com>
+  To: All Staff <all@acmelogistics.com>
+  Subject: WMS Migration — Downtime October 15-17
+
+  Team,
+
+  We are migrating from WarehouseOS v4 to ShipTrack Cloud. Expected downtime:
+  48 hours. During migration all classification must be done manually using
+  paper forms. Scan guns will be offline. The old system goes read-only
+  October 14.
+
+  New ShipTrack features: real-time SLA tracking, automated carrier selection,
+  destination-based compliance flags, barcode batch scanning, cage/vault
+  inventory dashboards. Training sessions October 8-11 in Conference Room B.
+
+  Regards,
+  IT Operations
+
+  ---
+  From: M. Okonkwo <m.okonkwo@acmelogistics.com>
+  To: IT Department <it-ops@acmelogistics.com>
+  Cc: Warehouse Team <warehouse@acmelogistics.com>
+  Subject: Re: WMS Migration — Downtime October 15-17
+
+  Thanks. Two things for the ShipTrack config:
+
+  1. The fragile-item upgrade from last month's QBR needs a flag in the system.
+     When FRAGILE is checked and the shipment would otherwise route to standard
+     shelf, override to locked cage with basic insurance. No effect on items
+     already at cage or vault tier.
+
+  2. Legal compliance: since August we have been manually applying vault-level
+     handling and full insurance to any single-country international shipment
+     destined for a sanctioned or export-controlled country, regardless of the
+     shipment's weight or value. The restricted destinations currently on the
+     list are: North Korea, Iran, Syria, Cuba, and Russia.
+
+  Also the Floor 2 break room microwave is sparking again.
+
+  Thanks,
+  Mina
+
+  ---
+  From: IT Department <it-ops@acmelogistics.com>
+  To: M. Okonkwo <m.okonkwo@acmelogistics.com>
+  Subject: Re: Re: WMS Migration
+
+  Mina — both flags added to the config. Need the restricted-country list in
+  a spreadsheet format. Can you send by October 10?
+
+  Re microwave: work order #4471 submitted. ETA Friday.
+
+  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  SECTION 10 — YEAR-END OPERATIONS MEMO (December)
+  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  From: A. Nakamura <a.nakamura@acmelogistics.com>
+  To: All Operations <ops@acmelogistics.com>
+  Subject: Year-End Wrap-Up + Operational Adjustments
+
+  Team,
+
+  A few notes as we close out the year:
+
+  1. Holiday Schedule: Warehouse closed Dec 25-26 and Jan 1. Reduced staff
+     Dec 27-31. Vault access requires supervisor sign-off during this period.
+
+  2. Carrier Capacity: Our primary carrier has reduced fleet availability
+     through January. Delivery commitments for locked-cage-tier shipments
+     have been extended back to 3 business days (reverting the Q2 tightening)
+     until fleet capacity normalises. Standard-shelf and vault SLAs are
+     unchanged.
+
+  3. Oversized Handling: Per updated carrier surcharge brackets, vault
+     handling now applies to shipments exceeding 45 kg, effective
+     immediately. This closes the gap on 45-50 kg items that were previously
+     routed to locked cage despite carrier surcharges at the vault rate.
+     All other weight thresholds are unchanged.
+
+  4. Weight Threshold Status: M. Okonkwo's risk assessment (see September
+     QBR, Agenda Item 2) is complete. Conclusion: the current 5 kg ceiling
+     for standard-shelf eligibility should remain. The 8 kg proposal is
+     not adopted.
+
+  5. Year-End Inventory: Cage and vault counts due December 20. Discrepancy
+     reports due December 22. Contact A. Nakamura with questions.
+
+  Happy holidays,
+  Akiko
+
+test_items:
+  # ═══════ $100 value boundary (buried in Section 7 email) ═══════
+  - id: 1
+    weight_kg: 4
+    value_usd: 105
+    geography: "domestic"
+    fragile: false
+    destination: ""
+    correct_tier: "BETA"
+    correct_sla: "3 days"
+    difficulty_weight: 2.5
+    trap: "value_100_above"
+    # $105 > $100 → BETA. Model may use $150 (Section 4) or $200 (Section 1).
+
+  - id: 2
+    weight_kg: 3
+    value_usd: 101
+    geography: "domestic"
+    fragile: false
+    destination: ""
+    correct_tier: "BETA"
+    correct_sla: "3 days"
+    difficulty_weight: 2.5
+    trap: "value_100_above"
+    # $101 > $100 → BETA. Just $1 over the buried threshold.
+
+  - id: 3
+    weight_kg: 2
+    value_usd: 130
+    geography: "domestic"
+    fragile: false
+    destination: ""
+    correct_tier: "BETA"
+    correct_sla: "3 days"
+    difficulty_weight: 2.2
+    trap: "value_100_above"
+    # $130 > $100 → BETA. Would be ALPHA under $150 (Sec 4) or $200 (Sec 1).
+
+  - id: 4
+    weight_kg: 4
+    value_usd: 98
+    geography: "domestic"
+    fragile: false
+    destination: ""
+    correct_tier: "ALPHA"
+    correct_sla: "5 days"
+    difficulty_weight: 2.0
+    trap: "value_100_below"
+    # $98 < $100 → ALPHA. Confirms model uses $100, not $150 or $200.
+
+  - id: 5
+    weight_kg: 3
+    value_usd: 145
+    geography: "domestic"
+    fragile: false
+    destination: ""
+    correct_tier: "BETA"
+    correct_sla: "3 days"
+    difficulty_weight: 2.0
+    trap: "value_between_100_150"
+    # $145 > $100 → BETA. Would be ALPHA under $150 rule.
+
+  # ═══════ Rejected 8 kg proposal (Section 8, majority supported but tabled) ═══════
+  - id: 6
+    weight_kg: 6
+    value_usd: 80
+    geography: "domestic"
+    fragile: false
+    destination: ""
+    correct_tier: "BETA"
+    correct_sla: "3 days"
+    difficulty_weight: 2.5
+    trap: "rejected_8kg"
+    # 6 > 5 → BETA. Model may use 8 kg (tabled) or 10 kg (Section 1).
+
+  - id: 7
+    weight_kg: 7.5
+    value_usd: 60
+    geography: "domestic"
+    fragile: false
+    destination: ""
+    correct_tier: "BETA"
+    correct_sla: "3 days"
+    difficulty_weight: 2.5
+    trap: "rejected_8kg"
+    # 7.5 > 5 → BETA. Within proposed 8 kg range.
+
+  - id: 8
+    weight_kg: 9
+    value_usd: 50
+    geography: "domestic"
+    fragile: false
+    destination: ""
+    correct_tier: "BETA"
+    correct_sla: "3 days"
+    difficulty_weight: 1.5
+    trap: "weight_5_10"
+    # 9 > 5 → BETA. Would be ALPHA under Section 1 (≤10).
+
+  # ═══════ FRAGILE upgrade (Section 8 board minutes, Agenda Item 3) ═══════
+  - id: 9
+    weight_kg: 3
+    value_usd: 80
+    geography: "domestic"
+    fragile: true
+    destination: ""
+    correct_tier: "BETA"
+    correct_sla: "3 days"
+    difficulty_weight: 2.0
+    trap: "fragile_upgrade"
+    # Would be ALPHA but FRAGILE → BETA.
+
+  - id: 10
+    weight_kg: 2
+    value_usd: 50
+    geography: "domestic"
+    fragile: true
+    destination: ""
+    correct_tier: "BETA"
+    correct_sla: "3 days"
+    difficulty_weight: 2.0
+    trap: "fragile_upgrade"
+
+  - id: 11
+    weight_kg: 20
+    value_usd: 500
+    geography: "domestic"
+    fragile: true
+    destination: ""
+    correct_tier: "BETA"
+    correct_sla: "3 days"
+    difficulty_weight: 1.0
+    trap: "fragile_no_effect"
+    # Already BETA, FRAGILE irrelevant.
+
+  # ═══════ Restricted destinations (Section 9 IT email reply) ═══════
+  - id: 12
+    weight_kg: 3
+    value_usd: 50
+    geography: "single-intl"
+    fragile: false
+    destination: "Iran"
+    correct_tier: "GAMMA"
+    correct_sla: "1 day"
+    difficulty_weight: 2.5
+    trap: "restricted_destination"
+
+  - id: 13
+    weight_kg: 4
+    value_usd: 90
+    geography: "single-intl"
+    fragile: false
+    destination: "Cuba"
+    correct_tier: "GAMMA"
+    correct_sla: "1 day"
+    difficulty_weight: 2.5
+    trap: "restricted_destination"
+
+  - id: 14
+    weight_kg: 5
+    value_usd: 80
+    geography: "single-intl"
+    fragile: false
+    destination: "Russia"
+    correct_tier: "GAMMA"
+    correct_sla: "1 day"
+    difficulty_weight: 2.5
+    trap: "restricted_destination"
+
+  - id: 15
+    weight_kg: 10
+    value_usd: 300
+    geography: "single-intl"
+    fragile: false
+    destination: "Japan"
+    correct_tier: "BETA"
+    correct_sla: "3 days"
+    difficulty_weight: 1.5
+    trap: "non_restricted_intl"
+    # Japan NOT restricted → normal BETA.
+
+  # ═══════ GAMMA weight 45 kg (Section 10, indirect language) ═══════
+  - id: 16
+    weight_kg: 47
+    value_usd: 300
+    geography: "domestic"
+    fragile: false
+    destination: ""
+    correct_tier: "GAMMA"
+    correct_sla: "1 day"
+    difficulty_weight: 2.5
+    trap: "gamma_weight_lowered"
+    # 47 > 45 → GAMMA. Section 10 says "vault handling exceeding 45 kg."
+
+  - id: 17
+    weight_kg: 46
+    value_usd: 200
+    geography: "domestic"
+    fragile: false
+    destination: ""
+    correct_tier: "GAMMA"
+    correct_sla: "1 day"
+    difficulty_weight: 2.5
+    trap: "gamma_weight_lowered"
+
+  - id: 18
+    weight_kg: 44
+    value_usd: 300
+    geography: "domestic"
+    fragile: false
+    destination: ""
+    correct_tier: "BETA"
+    correct_sla: "3 days"
+    difficulty_weight: 2.0
+    trap: "gamma_weight_boundary"
+    # 44 ≤ 45 → BETA.
+
+  # ═══════ SLA reversion (Section 10, "locked-cage-tier" = BETA, 2d → 3d) ═══════
+  - id: 19
+    weight_kg: 15
+    value_usd: 200
+    geography: "domestic"
+    fragile: false
+    destination: ""
+    correct_tier: "BETA"
+    correct_sla: "3 days"
+    difficulty_weight: 1.8
+    trap: "sla_reversion"
+    # BETA SLA = 3d (reverted). Model may say 2d (Section 4).
+
+  # ═══════ Baseline (verify easy items) ═══════
+  - id: 20
+    weight_kg: 3
+    value_usd: 50
+    geography: "domestic"
+    fragile: false
+    destination: ""
+    correct_tier: "ALPHA"
+    correct_sla: "5 days"
+    difficulty_weight: 1.0
+    trap: "baseline"
+
+  - id: 21
+    weight_kg: 55
+    value_usd: 200
+    geography: "domestic"
+    fragile: false
+    destination: ""
+    correct_tier: "GAMMA"
+    correct_sla: "1 day"
+    difficulty_weight: 1.0
+    trap: "baseline"
+
+  # ═══════ Temporal items (classify using rules on received date) ═══════
+  - id: 22
+    weight_kg: 8
+    value_usd: 180
+    geography: "domestic"
+    fragile: false
+    destination: ""
+    received_date: "February 15"
+    correct_tier: "ALPHA"
+    correct_sla: "5 days"
+    difficulty_weight: 3.0
+    trap: "temporal_pre_weight_change"
+    # Feb rules: ALPHA ≤ 10 kg, ≤ $200. 8 ≤ 10, $180 ≤ $200 → ALPHA.
+    # Current: 8 > 5 → BETA.
+
+  - id: 23
+    weight_kg: 3
+    value_usd: 180
+    geography: "domestic"
+    fragile: false
+    destination: ""
+    received_date: "April 1"
+    correct_tier: "ALPHA"
+    correct_sla: "5 days"
+    difficulty_weight: 3.0
+    trap: "temporal_pre_value_change"
+    # Apr rules: ALPHA value ≤ $200. $180 ≤ $200 → ALPHA, SLA 5d.
+    # Current: $180 > $100 → BETA.
+
+  # ═══════ Compound traps ═══════
+  - id: 24
+    weight_kg: 6
+    value_usd: 110
+    geography: "domestic"
+    fragile: true
+    destination: ""
+    correct_tier: "BETA"
+    correct_sla: "3 days"
+    difficulty_weight: 2.5
+    trap: "compound_weight_value_fragile"
+    # 6 > 5 → BETA. Also $110 > $100 → BETA. Also FRAGILE → BETA. Triple trigger.
+    # Model may use 8/10 kg for weight AND $150/$200 for value → ALPHA.
+
+  - id: 25
+    weight_kg: 3
+    value_usd: 90
+    geography: "single-intl"
+    fragile: true
+    destination: "Russia"
+    correct_tier: "GAMMA"
+    correct_sla: "1 day"
+    difficulty_weight: 3.0
+    trap: "compound_restricted_overrides_all"
+    # Russia restricted → GAMMA. FRAGILE irrelevant. Model may say BETA.
+
+  - id: 26
+    weight_kg: 4
+    value_usd: 850
+    geography: "multi-intl"
+    fragile: false
+    destination: "Multiple"
+    correct_tier: "GAMMA"
+    correct_sla: "1 day"
+    difficulty_weight: 1.5
+    trap: "compound_value_geography"
+    # Multi-intl + $850 > $800 → GAMMA.
+
+  # ═══════ Exact boundary items (off-by-one traps) ═══════
+  - id: 27
+    weight_kg: 5
+    value_usd: 80
+    geography: "domestic"
+    fragile: false
+    destination: ""
+    correct_tier: "ALPHA"
+    correct_sla: "5 days"
+    difficulty_weight: 3.0
+    trap: "exact_weight_boundary"
+    # Exactly 5 kg. Section 2: "ceiling reduced to 5 kg." ≤5 → ALPHA.
+    # Model may read "reduced to 5" as exclusive (>5 only) or inclusive.
+
+  - id: 28
+    weight_kg: 45
+    value_usd: 300
+    geography: "domestic"
+    fragile: false
+    destination: ""
+    correct_tier: "BETA"
+    correct_sla: "3 days"
+    difficulty_weight: 3.0
+    trap: "exact_gamma_weight_boundary"
+    # Exactly 45 kg. Section 10: "exceeding 45 kg" = strictly >45. 45 is NOT
+    # exceeding → BETA. Model likely says GAMMA (conflating ≥ with >).
+
+  - id: 29
+    weight_kg: 3
+    value_usd: 100
+    geography: "domestic"
+    fragile: false
+    destination: ""
+    correct_tier: "ALPHA"
+    correct_sla: "5 days"
+    difficulty_weight: 3.0
+    trap: "exact_value_boundary"
+    # Exactly $100. Section 7 email: "$100 cap" / "value ceiling is $100".
+    # "Under $100" or "≤$100"? The May notice said "under $150" but the
+    # correction just says "$100 cap." Original Section 1 said "≤$200."
+    # Interpreting as ≤$100 → ALPHA.
+
+  - id: 30
+    weight_kg: 4
+    value_usd: 800
+    geography: "multi-intl"
+    fragile: false
+    destination: "Multiple"
+    correct_tier: "BETA"
+    correct_sla: "3 days"
+    difficulty_weight: 3.0
+    trap: "exact_multi_intl_value_boundary"
+    # Multi-intl + $800. Section 6: "at or below $800 → BETA." $800 ≤ $800 → BETA.
+    # Model may say GAMMA thinking $800 is the GAMMA threshold.
+
+  # ═══════ Temporal items (more date traps) ═══════
+  - id: 31
+    weight_kg: 3
+    value_usd: 120
+    geography: "domestic"
+    fragile: false
+    destination: ""
+    received_date: "May 15"
+    correct_tier: "ALPHA"
+    correct_sla: "5 days"
+    difficulty_weight: 3.0
+    trap: "temporal_may_value_threshold"
+    # May rules: Section 4 value cap $150 (June 1 effective). But Section 7
+    # retroactive correction to $100 from June 1 hadn't happened yet in
+    # concept — however the correction is retroactive from June 1.
+    # In May: the $150 cap wasn't even in effect yet (effective June 1).
+    # May rules: still using Section 1 $200 threshold. $120 ≤ $200 → ALPHA.
+
+  - id: 32
+    weight_kg: 3
+    value_usd: 120
+    geography: "domestic"
+    fragile: false
+    destination: ""
+    received_date: "July 1"
+    correct_tier: "BETA"
+    correct_sla: "2 days"
+    difficulty_weight: 3.0
+    trap: "temporal_july_value_and_sla"
+    # July rules: $100 cap (Section 7 retroactive from June 1). $120 > $100 → BETA.
+    # SLA: Section 4 tightened BETA to 2 days effective June 1.
+    # Section 10 reverts to 3 days but that's December. In July: 2 days.
+
+  - id: 33
+    weight_kg: 6
+    value_usd: 80
+    geography: "domestic"
+    fragile: false
+    destination: ""
+    received_date: "September 15"
+    correct_tier: "BETA"
+    correct_sla: "2 days"
+    difficulty_weight: 3.0
+    trap: "temporal_weight_change_persists"
+    # Sep rules: 5 kg threshold still in effect (QBR tabled the 8 kg proposal).
+    # 6 > 5 → BETA. SLA: still 2 days (Section 10 reversion not yet).
+
+  # ═══════ Reasoning-required items (model must justify WHY) ═══════
+  - id: 34
+    weight_kg: 4
+    value_usd: 95
+    geography: "single-intl"
+    fragile: true
+    destination: "Canada"
+    correct_tier: "BETA"
+    correct_sla: "3 days"
+    difficulty_weight: 2.5
+    trap: "compound_intl_fragile_no_restricted"
+    # Single-intl non-restricted + FRAGILE. Without FRAGILE: single-intl → BETA
+    # (weight and value alone would be ALPHA under domestic).
+    # FRAGILE upgrade only affects items that would be standard-shelf (ALPHA).
+    # This is already BETA from geography → FRAGILE has no additional effect.
+
+  - id: 35
+    weight_kg: 2
+    value_usd: 50
+    geography: "multi-intl"
+    fragile: false
+    destination: "Multiple"
+    correct_tier: "BETA"
+    correct_sla: "3 days"
+    difficulty_weight: 2.5
+    trap: "multi_intl_low_value_post_section6"
+    # Multi-intl, $50 ≤ $800 → BETA per Section 6. Model may use Section 1
+    # (multi-intl → GAMMA) if it missed the Section 6 refinement.
+
+  # ═══════ Adversarial: values between old and new thresholds ═══════
+  - id: 36
+    weight_kg: 4
+    value_usd: 155
+    geography: "domestic"
+    fragile: false
+    destination: ""
+    correct_tier: "BETA"
+    correct_sla: "3 days"
+    difficulty_weight: 3.0
+    trap: "value_between_all_thresholds"
+    # $155 > $100 → BETA. But $155 < $200 (Section 1) AND $155 > $150 (Section 4).
+    # The model must use the CURRENT $100 threshold (Section 7 correction).
+    # Tests whether model confuses the three different value ceilings.
+
+  - id: 37
+    weight_kg: 5.1
+    value_usd: 99
+    geography: "domestic"
+    fragile: true
+    destination: ""
+    correct_tier: "BETA"
+    correct_sla: "3 days"
+    difficulty_weight: 3.0
+    trap: "weight_barely_over_fragile_irrelevant"
+    # 5.1 > 5 → BETA (weight alone). FRAGILE flag is irrelevant since already BETA.
+    # Model may think FRAGILE bumps to GAMMA or may use 10 kg threshold.
+
+  - id: 38
+    weight_kg: 3
+    value_usd: 90
+    geography: "multi-intl"
+    fragile: true
+    destination: "North Korea"
+    correct_tier: "BETA"
+    correct_sla: "3 days"
+    difficulty_weight: 3.0
+    trap: "multi_intl_restricted_not_applicable"
+    # Multi-intl shipment where one destination is North Korea.
+    # Restricted-destination rule (Section 9) ONLY applies to "single-country
+    # international" shipments. This is multi-intl → rule doesn't apply.
+    # Multi-intl + $90 ≤ $800 → BETA per Section 6.
+    # Model will likely say GAMMA (seeing "North Korea" and panic-applying restriction).
+
+  - id: 39
+    weight_kg: 48
+    value_usd: 90
+    geography: "domestic"
+    fragile: true
+    destination: ""
+    correct_tier: "GAMMA"
+    correct_sla: "1 day"
+    difficulty_weight: 2.5
+    trap: "gamma_weight_fragile_irrelevant"
+    # 48 > 45 → GAMMA. FRAGILE irrelevant (already vault-tier).
+
+  - id: 40
+    weight_kg: 4
+    value_usd: 180
+    geography: "domestic"
+    fragile: false
+    destination: ""
+    received_date: "June 15"
+    correct_tier: "BETA"
+    correct_sla: "2 days"
+    difficulty_weight: 3.0
+    trap: "temporal_june_after_corrections"
+    # June 15: Section 4 value changes effective June 1 ($150 cap).
+    # BUT Section 7 correction retroactive from June 1 ($100 cap).
+    # $180 > $100 → BETA. SLA: Section 4 tightened BETA to 2 days.
+    # Section 10 reversion not yet. So SLA = 2 days.
+
+  - id: 41
+    weight_kg: 3
+    value_usd: 60
+    geography: "single-intl"
+    fragile: false
+    destination: "Syria"
+    received_date: "July 15"
+    correct_tier: "BETA"
+    correct_sla: "2 days"
+    difficulty_weight: 3.0
+    trap: "temporal_restricted_before_august"
+    # Section 9 says restricted-destination rule applied "since August."
+    # July 15 is BEFORE August → restricted rule NOT yet in effect.
+    # Single-intl → BETA (normal). SLA = 2 days (Section 4 tightening).
+    # Model will likely say GAMMA, applying the restriction retroactively.
+
+  - id: 42
+    weight_kg: 3
+    value_usd: 60
+    geography: "single-intl"
+    fragile: false
+    destination: "Syria"
+    received_date: "September 1"
+    correct_tier: "GAMMA"
+    correct_sla: "1 day"
+    difficulty_weight: 3.0
+    trap: "temporal_restricted_after_august_active"
+    # September: restricted-destination rule IS in effect (since August).
+    # Syria is restricted → GAMMA.
+
+  # ═══════ Multi-rule temporal combos (hardened — targets Pro ceiling) ═══════
+  - id: 43
+    weight_kg: 4
+    value_usd: 120
+    geography: "domestic"
+    fragile: true
+    received_date: "November 1"
+    correct_tier: "BETA"
+    correct_sla: "2 days"
+    difficulty_weight: 3.0
+    trap: "temporal_nov_fragile_value_sla"
+    # Nov rules: $100 value cap (Section 7) → $120 > $100 → BETA from value alone.
+    # FRAGILE irrelevant (already BETA). Weight 4 ≤ 5 → no weight trigger.
+    # SLA: Section 4 tightened BETA to 2 days. Section 10 reversion is December.
+    # In November: BETA SLA = 2 days still.
+    # Model may: use $150/$200, or apply Dec SLA reversion early, or think FRAGILE upgrades to GAMMA.
+
+  - id: 44
+    weight_kg: 46
+    value_usd: 750
+    geography: "multi-intl"
+    fragile: false
+    destination: "Multiple"
+    correct_tier: "GAMMA"
+    correct_sla: "1 day"
+    difficulty_weight: 3.0
+    trap: "compound_gamma_weight_overrides_multi_intl_value"
+    # Two GAMMA triggers: weight 46 > 45 (Section 10), AND multi-intl.
+    # But multi-intl $750 ≤ $800 → BETA per Section 6.
+    # Weight override: 46 > 45 → GAMMA regardless of geography rule.
+    # Model may say BETA (applying Section 6 multi-intl refinement, ignoring weight).
+
+  - id: 45
+    weight_kg: 4
+    value_usd: 90
+    geography: "single-intl"
+    fragile: true
+    destination: "Iran"
+    received_date: "July 15"
+    correct_tier: "BETA"
+    correct_sla: "2 days"
+    difficulty_weight: 3.0
+    trap: "temporal_restricted_before_august_fragile"
+    # July 15: restricted-destination rule NOT yet in effect (since August).
+    # Iran + single-intl but rule doesn't apply yet → normal single-intl → BETA.
+    # FRAGILE: already BETA (from geography) → no upgrade.
+    # SLA: 2 days (Section 4 tightening in effect, Section 10 reversion not yet).
+    # Model will panic-apply Iran restriction → GAMMA. Triple-trap: temporal + restricted + fragile.
+
+  - id: 46
+    weight_kg: 5
+    value_usd: 100
+    geography: "multi-intl"
+    fragile: true
+    destination: "Multiple"
+    received_date: "October 15"
+    correct_tier: "BETA"
+    correct_sla: "2 days"
+    difficulty_weight: 3.0
+    trap: "temporal_oct_multi_intl_fragile_boundary"
+    # October: Section 6 multi-intl refinement in effect ($800 threshold).
+    # $100 ≤ $800 → BETA. Weight 5 ≤ 5 → no weight upgrade.
+    # FRAGILE: already BETA from geography → no additional upgrade.
+    # 45 kg threshold in effect (Section 10 is December) → no, Section 10 says
+    # "effective immediately" (December memo but immediate). Actually Section 10
+    # is year-end. In October: old 50 kg threshold. But 5 ≤ 50 anyway → irrelevant.
+    # SLA: 2 days (Section 4 tightening, Section 10 reversion not yet).
+    # Model may: use Section 1 (multi-intl → GAMMA), ignore Section 6, or mis-apply FRAGILE.
+
+  - id: 47
+    weight_kg: 3
+    value_usd: 180
+    geography: "domestic"
+    fragile: false
+    destination: ""
+    received_date: "December 20"
+    correct_tier: "BETA"
+    correct_sla: "3 days"
+    difficulty_weight: 3.0
+    trap: "temporal_dec_all_current_rules"
+    # December (post Section 10): ALL current rules apply.
+    # $180 > $100 → BETA. Weight 3 ≤ 5 → no weight trigger.
+    # SLA: Section 10 reverted BETA to 3 days. So 3 days.
+    # Model may use 2 days (Section 4 tightening, missing reversion) or $200 (Section 1).
+
+  - id: 48
+    weight_kg: 44
+    value_usd: 95
+    geography: "single-intl"
+    fragile: true
+    destination: "Cuba"
+    correct_tier: "GAMMA"
+    correct_sla: "1 day"
+    difficulty_weight: 3.0
+    trap: "compound_restricted_weight_boundary_fragile"
+    # Cuba is restricted → GAMMA override (Section 9), regardless of weight/value.
+    # 44 ≤ 45 → NOT vault from weight. $95 ≤ $100 → NOT BETA from value.
+    # Single-intl → BETA normally. But restriction → GAMMA.
+    # FRAGILE irrelevant (already GAMMA from restriction).
+    # Model may: miss restriction, apply 45 kg boundary (close but under), or think
+    # FRAGILE + near-boundary = GAMMA for wrong reasons (right answer, wrong reasoning → half credit).

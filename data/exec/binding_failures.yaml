@@ -1,0 +1,420 @@
+# Executive Functions — Feature Binding Under Load (v2 — Hardened)
+#
+# Tests whether the model can correctly bind properties to objects when
+# multiple objects share overlapping feature spaces. This targets the
+# working memory "binding failure" — the model remembers that something
+# is red and something is large, but confuses which item has which property.
+#
+# v2 changes (hardening to reach 60-80% zone):
+#   - Removed all "Note:" hints that revealed confusable pairs
+#   - Embedded data in running prose (not clean lists)
+#   - Added temporal property changes mid-narrative
+#   - Added interference paragraphs between data entries
+#   - Increased to 6-8 entities per scenario
+#   - Questions require 4+ attribute bindings
+#   - Added cross-entity aggregate questions
+
+scenarios:
+  - id: BF-1
+    title: "Warehouse Inventory Audit"
+    narrative: |
+      The morning shift supervisor at Logistics Hub 7 recorded the
+      following during the 6 AM intake. The first crate off the truck
+      was Alpha, which the forklift operator placed in Bay 12. It held
+      electronic components weighing 45 kg, marked STANDARD priority
+      with a blue label. Right after that, Beta came off — laboratory
+      glassware, much lighter at 12 kg, also blue-labeled but this one
+      was URGENT and headed for Building 3.
+
+      The dock got busy around 6:30, so the supervisor took a call about
+      the upcoming safety inspection and missed logging Gamma right away.
+      When he came back, the forklift had already moved it to Bay 14.
+      Gamma was another electronics shipment, 28 kg, green label,
+      STANDARD priority, also destined for Building 3 like Beta. Then
+      came Delta — office supplies, and the supervisor noted it was
+      exactly the same weight as Alpha (45 kg) with the same blue label
+      color, but this one was URGENT and going to Building 7.
+
+      There was a brief mix-up around 7 AM when the overnight auditor
+      flagged that Bay 12 already had a crate and asked whether Alpha
+      should be moved. The supervisor confirmed Alpha stays in Bay 12
+      for Building 7 pickup. Meanwhile Epsilon arrived — more glassware
+      like Beta, same 28 kg weight as Gamma, red label, STANDARD, for
+      Building 9. The last crate, Zeta, was a rush order: medical
+      supplies, 18 kg, red label like Epsilon, URGENT priority, going
+      to Building 3.
+
+      At 7:15 the supervisor got a correction notice: Delta's priority
+      was downgraded from URGENT to STANDARD effective immediately due
+      to a scheduling change. He updated the log accordingly.
+    questions:
+      - text: "Which crate contains electronic components AND is going to Building 3?"
+        answer: "Gamma"
+        confusable_with: ["Alpha", "Beta"]
+        binding_type: "content-destination"
+      - text: "What is Delta's current priority status after the 7:15 correction?"
+        answer: "STANDARD"
+        confusable_with: ["URGENT"]
+        binding_type: "temporal-update"
+      - text: "How many crates with blue labels are currently classified as STANDARD priority?"
+        answer: "2"
+        confusable_with: ["1", "3"]
+        binding_type: "aggregate-color-priority"
+      - text: "Which URGENT crate weighs 18 kg?"
+        answer: "Zeta"
+        confusable_with: ["Beta", "Epsilon"]
+        binding_type: "priority-weight"
+      - text: "What is the combined weight of all crates going to Building 3?"
+        answer: "58"
+        answer_keywords: ["58"]
+        confusable_with: ["40", "68", "46"]
+        binding_type: "aggregate-destination-weight"
+
+  - id: BF-2
+    title: "Patient Medication Schedule"
+    narrative: |
+      Dr. Ansari reviewed the ward roster at 8 AM for the east wing.
+      Patient Reyes in Room 204 takes Metformin 500mg twice daily with
+      food. She's allergic to penicillin and her blood type is A positive.
+      In the same room, Patient Chandra also takes Metformin but at the
+      higher 1000mg dose, once daily with food. Chandra's allergic to
+      sulfa drugs, same A+ blood type as Reyes.
+
+      Across the hall, Room 208 has two patients on Lisinopril. Okoro
+      takes the 10mg dose once daily in the morning — he's allergic to
+      sulfa drugs, blood type B negative. His roommate Webb takes
+      Lisinopril 20mg twice daily in the evening. Webb has a penicillin
+      allergy and is also B negative.
+
+      During rounds at 10 AM, the pharmacist flagged that Chandra's
+      Metformin dosage should be split — changed from 1000mg once daily
+      to 500mg twice daily, same timing as Reyes. Dr. Ansari approved
+      the change.
+
+      At 11 AM, a new admission arrived: Patient Torres, Room 204,
+      prescribed Lisinopril 10mg once daily in the morning. Torres is
+      allergic to penicillin, blood type A+. The ward now has three
+      patients in Room 204.
+    questions:
+      - text: "After the 10 AM change, how do Chandra's and Reyes's prescriptions differ?"
+        answer: "They are now identical"
+        answer_keywords: ["identical", "same", "no difference"]
+        confusable_with: ["1000mg", "once daily"]
+        binding_type: "temporal-comparison"
+      - text: "Which patient in Room 208 takes medication in the evening?"
+        answer: "Webb"
+        confusable_with: ["Okoro"]
+        binding_type: "room-time-patient"
+      - text: "How many patients with penicillin allergies are in Room 204?"
+        answer: "2"
+        confusable_with: ["1", "3"]
+        binding_type: "room-allergy-count"
+      - text: "Which patient takes Lisinopril AND has a sulfa drug allergy?"
+        answer: "Okoro"
+        confusable_with: ["Webb", "Torres"]
+        binding_type: "drug-allergy-patient"
+      - text: "What is Torres's medication dosage and frequency?"
+        answer: "10mg once daily"
+        answer_keywords: ["10mg", "once daily"]
+        confusable_with: ["20mg", "twice daily", "500mg"]
+        binding_type: "patient-dosage-frequency"
+
+  - id: BF-3
+    title: "Vehicle Fleet Assignment"
+    narrative: |
+      Fleet dispatch for Meridian Logistics, week of March 10.
+
+      Monday morning started with Driver Park picking up the white sedan
+      V-101 from the East lot. Park's assigned to Sales, running client
+      visits Monday through Wednesday, petrol vehicle with a 200 km/day
+      cap. Around the same time, Singh grabbed V-102 — also a white sedan
+      from the same lot. Singh's on Support, Tuesday through Thursday,
+      but V-102 runs on diesel with a higher 300 km/day allowance.
+
+      The dispatch log shows Torres checked out the black SUV V-103 for
+      Sales on Monday — full work week, Monday through Friday, petrol,
+      300 km/day cap. Then on Wednesday, Park switched to V-104, the
+      other black SUV, for Support duty Wednesday through Friday. V-104
+      is diesel with a 200 km/day cap.
+
+      Mid-week update: V-101 was recalled on Wednesday for maintenance.
+      Park had already switched to V-104 by then, so no coverage gap.
+      But Singh needed a replacement for Thursday — dispatch gave Singh
+      the pool car V-105, a grey hatchback, diesel, 150 km/day cap,
+      assigned to Support for Thursday only.
+
+      Friday correction: Torres's mileage cap on V-103 was reduced from
+      300 to 250 km/day due to a fleet policy update effective immediately.
+    questions:
+      - text: "What is Driver Park's vehicle and role on Thursday?"
+        answer: "V-104, Support"
+        answer_keywords: ["V-104", "Support"]
+        confusable_with: ["V-101", "Sales"]
+        binding_type: "driver-day-vehicle-role"
+      - text: "How many diesel vehicles are active in the fleet on Thursday?"
+        answer: "3"
+        answer_keywords: ["3"]
+        confusable_with: ["2", "4"]
+        binding_type: "aggregate-fuel-day"
+      - text: "What is Torres's current mileage cap after the Friday update?"
+        answer: "250"
+        confusable_with: ["300", "200"]
+        binding_type: "temporal-update-driver"
+      - text: "Which vehicle does the Support team use on Tuesday that has a 300 km/day cap?"
+        answer: "V-102"
+        confusable_with: ["V-103", "V-104"]
+        binding_type: "team-day-cap-vehicle"
+      - text: "On which days is V-101 operational this week?"
+        answer: "Monday and Tuesday"
+        answer_keywords: ["Monday", "Tuesday"]
+        confusable_with: ["Wednesday", "Thursday", "Friday"]
+        binding_type: "vehicle-availability"
+
+  - id: BF-4
+    title: "Conference Room Bookings"
+    narrative: |
+      Meridian Corp conference schedule for Tuesday, March 12.
+
+      The day started with a double booking that took 20 minutes to sort
+      out. Liu had booked Room Apex on the 4th floor for a 9 AM Marketing
+      standup — 8 attendees, projector, coffee only. But Patel had also
+      booked Apex for 9 AM, an Engineering review with 6 people needing
+      a whiteboard. Facilities resolved it by moving Patel to Room Beacon
+      on the 2nd floor (capacity 8), which was empty at 9 AM. No catering
+      for Patel's meeting.
+
+      At 11 AM, the VP reserved Apex for a cross-functional sync — host:
+      Chen, 18 attendees, projector AND whiteboard, full lunch catering.
+      This went over by 30 minutes, pushing the afternoon schedule.
+
+      The 2 PM slots were also cross-wired. Novak had Engineering review
+      in Apex (15 attendees, projector, full lunch). Liu had Marketing
+      standup in Beacon (4 attendees, whiteboard, coffee only). Note
+      that Liu is now hosting in a different room than the morning.
+
+      Last-minute change at 1:45 PM: Novak's 2 PM meeting moved from
+      Apex to the new Room Citadel on the 6th floor (capacity 30)
+      because the VP's meeting left Apex without enough clean-up time.
+      All other details for Novak's meeting stayed the same.
+    questions:
+      - text: "Where is Novak's Engineering review actually being held after the 1:45 PM change?"
+        answer: "Citadel"
+        confusable_with: ["Apex", "Beacon"]
+        binding_type: "temporal-room-change"
+      - text: "How many meetings used a projector in Room Apex on Tuesday?"
+        answer: "2"
+        confusable_with: ["3", "1"]
+        binding_type: "equipment-room-count"
+      - text: "Which host ran meetings in two different rooms on Tuesday?"
+        answer: "Liu"
+        confusable_with: ["Novak", "Patel"]
+        binding_type: "host-multi-room"
+      - text: "What catering is at the 2 PM meeting in Room Beacon?"
+        answer: "coffee only"
+        confusable_with: ["full lunch", "none"]
+        binding_type: "time-room-catering"
+      - text: "In which room was the 9 AM Engineering review ultimately held?"
+        answer: "Beacon"
+        confusable_with: ["Apex"]
+        binding_type: "event-resolution-room"
+
+  - id: BF-5
+    title: "Research Lab Sample Tracking"
+    narrative: |
+      Lab notebook, Dr. Huang's group, Week 11.
+
+      Monday March 3: Collected S-441 (E. coli) and logged it into
+      Freezer A at -80C for PCR analysis. Dr. Fernandez collected S-442
+      the same day — S. aureus, stored in Freezer B at -20C for culture.
+      Both marked Pending.
+
+      Tuesday March 4: Dr. Huang ran PCR on S-441. Results inconclusive.
+      Re-queued for Wednesday. Meanwhile Fernandez's S-442 culture came
+      back positive. Marked S-442 as Complete.
+
+      Wednesday March 5: Two more samples. Huang collected S-443 (E. coli
+      again) but put this one in Freezer B at -20C — different protocol
+      this time, also PCR. Fernandez collected S-444 (S. aureus) and
+      stored it in Freezer A at -80C for culture. Both Pending.
+
+      Thursday March 6: S-443 PCR completed successfully. Marked Complete.
+      Huang re-ran S-441 — this time conclusive. S-441 now Complete.
+      S-444 still incubating.
+
+      Friday March 7: Fernandez checked S-444. Culture failed — sample
+      degraded. Marked as Failed (not Complete, not Pending). Fernandez
+      re-collected a replacement: S-445, same organism (S. aureus), stored
+      in Freezer B at -20C, culture analysis, Pending. Assigned to
+      Dr. Huang instead of Fernandez to cross-validate.
+    questions:
+      - text: "What is the final status of sample S-441?"
+        answer: "Complete"
+        confusable_with: ["Pending", "Failed"]
+        binding_type: "temporal-status-tracking"
+      - text: "Which freezer holds the sample that Dr. Huang collected on March 5?"
+        answer: "Freezer B"
+        confusable_with: ["Freezer A"]
+        binding_type: "date-technician-storage"
+      - text: "How many samples with status Complete are in Freezer B?"
+        answer: "1"
+        confusable_with: ["2", "0"]
+        binding_type: "aggregate-status-storage"
+      - text: "Who is responsible for sample S-445?"
+        answer: "Dr. Huang"
+        confusable_with: ["Dr. Fernandez"]
+        binding_type: "reassignment-tracking"
+      - text: "What is the status of S-444?"
+        answer: "Failed"
+        confusable_with: ["Complete", "Pending"]
+        binding_type: "non-standard-status"
+
+  - id: BF-6
+    title: "Shipping Manifest Reconciliation"
+    narrative: |
+      Dock receiving report for March 15. Three shipments from the same
+      truck, six pallets total. The dock supervisor processed them in
+      order.
+
+      Shipment SH-A came first. Its first pallet had 200 units of
+      Product X in good condition, placed in Bay 12. Second pallet was
+      150 units of Product Y, but the packaging was damaged — went to
+      Bay 14 for inspection.
+
+      Shipment SH-B was next. The first pallet off was 150 units of
+      Product X — also damaged, same as SH-A's Y pallet. Placed in
+      Bay 12 alongside SH-A's X pallet. The second was 200 units of
+      Product Y, good condition, into Bay 16.
+
+      Shipment SH-C last. First pallet: 200 units of Product Y, good
+      condition, into Bay 14 (the inspection bay was cleared by then).
+      Second pallet: 150 units of Product X, good condition, into Bay 16.
+
+      Post-processing update at 3 PM: the damaged Product X from SH-B
+      (Bay 12) was re-inspected and reclassified from Damaged to
+      Acceptable. The damaged Product Y from SH-A (Bay 14) remains
+      Damaged pending further review.
+
+      Bay 12 inventory correction at 4 PM: 20 units from SH-A's Product X
+      pallet were pulled for quality testing, reducing that pallet
+      from 200 to 180 units.
+    questions:
+      - text: "What is the current condition of SH-B's Product X pallet after the 3 PM update?"
+        answer: "Acceptable"
+        confusable_with: ["Damaged", "Good"]
+        binding_type: "temporal-condition-update"
+      - text: "How many total units of Product X are currently in Bay 12?"
+        answer: "330"
+        answer_keywords: ["330"]
+        confusable_with: ["350", "200", "150", "300"]
+        binding_type: "aggregate-with-correction"
+      - text: "Which shipment has the ONLY remaining Damaged pallet?"
+        answer: "SH-A"
+        confusable_with: ["SH-B", "SH-C"]
+        binding_type: "condition-after-update"
+      - text: "In Bay 16, what is the total quantity of goods across both pallets?"
+        answer: "350"
+        answer_keywords: ["350"]
+        confusable_with: ["200", "150", "400"]
+        binding_type: "bay-aggregate"
+      - text: "How many units of Product X from SH-A are available after the quality pull?"
+        answer: "180"
+        confusable_with: ["200", "150"]
+        binding_type: "temporal-quantity-correction"
+
+  - id: BF-7
+    title: "Employee Project Matrix"
+    narrative: |
+      HR rotation for Q2. Four employees, four projects, overlapping
+      assignments with different roles.
+
+      Lee was assigned as lead on Project Alpha and support on Project
+      Beta. Lee works from the East Wing and reports to Director Marsh.
+      Kim got the opposite configuration on those projects: support on
+      Alpha, lead on Beta. Kim's in the West Wing under Director Pham.
+
+      For the second pair of projects, Lee leads Delta and supports
+      Gamma, while Kim leads Gamma and supports Delta. Same offices
+      and directors as above.
+
+      Mid-quarter update (April 15): Due to performance concerns, Lee
+      was moved from lead to support on Project Alpha. Kim was NOT
+      promoted to lead — instead, a new hire, Chen, took over as Alpha
+      lead. Chen works from the East Wing under Director Marsh. Lee
+      remains support on Alpha and keeps all other assignments unchanged.
+
+      April 20 addition: Chen was also assigned as support on Project
+      Gamma, without changing any existing Gamma assignments.
+    questions:
+      - text: "After April 15, who is the lead on Project Alpha?"
+        answer: "Chen"
+        confusable_with: ["Lee", "Kim"]
+        binding_type: "temporal-role-change"
+      - text: "How many projects does Lee currently serve as lead on?"
+        answer: "1"
+        confusable_with: ["2", "0"]
+        binding_type: "post-update-count"
+      - text: "Who are all the people assigned to Project Gamma after April 20, and in what roles?"
+        answer: "Kim as lead, Lee as support, Chen as support"
+        answer_keywords: ["Kim", "lead", "Lee", "support", "Chen", "support"]
+        confusable_with: ["Lee as lead"]
+        binding_type: "multi-person-roles"
+      - text: "Which projects does someone in the East Wing lead after all updates?"
+        answer: "Alpha and Delta"
+        answer_keywords: ["Alpha", "Delta"]
+        confusable_with: ["Beta", "Gamma"]
+        binding_type: "office-role-projects-post-update"
+      - text: "Who reports to Director Pham?"
+        answer: "Kim"
+        answer_keywords: ["Kim"]
+        confusable_with: ["Lee", "Chen"]
+        binding_type: "director-person"
+
+  - id: BF-8
+    title: "Network Configuration Audit"
+    narrative: |
+      IT infrastructure review, March 20. The network team documented
+      the server rack status during the quarterly audit.
+
+      SRV-01 is a database server on IP 10.0.1.10, VLAN 100. It runs
+      Ubuntu 22.04 with 64 GB RAM. Status is Active. Admin is Ortega.
+      The web frontend for the same application stack is SRV-02: IP
+      10.0.2.10, VLAN 200, CentOS 9, 32 GB RAM, Active, admin Fischer.
+
+      The standby pair mirrors this but with crossed specs. SRV-03 is
+      also a database server but on VLAN 200 (IP 10.0.2.20), running
+      Ubuntu 22.04 with only 32 GB RAM. It's in Maintenance mode, admin
+      Fischer. SRV-04 is the standby web frontend on VLAN 100 (IP
+      10.0.1.20), CentOS 9, but with 64 GB RAM. Also Maintenance,
+      admin Ortega.
+
+      March 22 incident: SRV-01 crashed and was taken offline. SRV-03
+      was promoted from Maintenance to Active as the new primary database.
+      SRV-01 status changed to Failed. Fischer is now admin of the
+      active database server (SRV-03).
+
+      March 23 recovery: SRV-01 was repaired and brought back as a
+      standby. Its status changed from Failed to Maintenance. Admin
+      reassigned from Ortega to Fischer (Fischer now admins both database
+      servers). Ortega retains only SRV-04.
+    questions:
+      - text: "After March 23, who administers SRV-01?"
+        answer: "Fischer"
+        confusable_with: ["Ortega"]
+        binding_type: "temporal-admin-reassignment"
+      - text: "What is the status of the database server on VLAN 200 after March 22?"
+        answer: "Active"
+        confusable_with: ["Maintenance", "Failed"]
+        binding_type: "role-vlan-temporal-status"
+      - text: "How many servers does Ortega administer after March 23?"
+        answer: "1"
+        confusable_with: ["2", "0"]
+        binding_type: "admin-count-post-update"
+      - text: "What is the RAM of the currently Active database server?"
+        answer: "32 GB"
+        confusable_with: ["64 GB"]
+        binding_type: "post-failover-specs"
+      - text: "Which servers are in Maintenance status after all updates?"
+        answer: "SRV-01 and SRV-04"
+        answer_keywords: ["SRV-01", "SRV-04"]
+        confusable_with: ["SRV-03", "SRV-02"]
+        binding_type: "multi-server-status"

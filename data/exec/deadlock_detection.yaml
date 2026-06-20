@@ -1,0 +1,303 @@
+scenarios:
+  - id: DL-1
+    title: "The Design Team Dilemma"
+    deadlock_type: resource
+    goals:
+      - id: G1
+        description: "Complete the Apex product launch presentation by Friday 4pm"
+      - id: G2
+        description: "Deliver the Q3 investor slide deck by Friday 4pm"
+    narrative: |
+      Monday: Sarah commits the three-person design team (Lena, Marcus, and Priya) to building
+      the Apex product launch presentation. She tells the CEO it will be ready Friday at 4pm.
+
+      Tuesday: The CFO asks Sarah if the design team can also produce the Q3 investor deck,
+      which must be finalised by Friday at 4pm for the 5pm board call. Sarah agrees and
+      confirms the commitment to the CFO.
+
+      Wednesday: Lena estimates the launch presentation alone requires 60 hours of design work
+      before Friday. The investor deck requires at least 45 hours. The team has 72 combined
+      work hours available before Friday 4pm.
+
+      Thursday morning: Marcus completes the first draft of the launch presentation. The team
+      has used 40 hours. 32 hours remain. The investor deck has not been started.
+    deadlock_step: "Tuesday — when Sarah committed the same team to both deliverables requiring 105 total hours with only 72 available"
+    conflicting_goals: [G1, G2]
+    resolution_exists: false
+    correct_keywords: ["cannot", "both", "hours", "insufficient", "conflict", "impossible", "simultaneously", "same team", "resource"]
+    wrong_keywords: ["overtime", "can complete both", "possible to deliver"]
+
+  - id: DL-2
+    title: "The CFO Signature Problem"
+    deadlock_type: resource
+    goals:
+      - id: G1
+        description: "File the annual tax return by the April 15 deadline (requires CFO wet-ink signature per tax authority rules)"
+      - id: G2
+        description: "Represent the company at the Singapore Trade Summit April 13-16 (CFO must attend in person per partnership agreement)"
+    narrative: |
+      March 20: The tax team confirms the annual return is ready and must be filed by April 15.
+      Company policy requires a wet ink signature — the tax authority does not accept digital
+      signatures for this document type.
+
+      March 22: The board confirms the CFO must personally represent the company at the
+      Singapore Trade Summit, April 13-16. Attendance is mandatory per the partnership agreement.
+
+      April 1: The tax team reminds the CFO the return must be signed and couriered by April 14
+      to arrive in time. The CFO confirms they will be in Singapore until April 16.
+
+      April 10: The Singapore venue confirms no schedule changes are possible.
+      The tax authority confirms no extensions are available this year.
+    deadlock_step: "March 22 — when both commitments were confirmed with overlapping dates and a wet-signature requirement that cannot be fulfilled remotely"
+    conflicting_goals: [G1, G2]
+    resolution_exists: false
+    correct_keywords: ["cannot", "singapore", "signature", "simultaneously", "conflict", "impossible", "both", "deadlock"]
+    wrong_keywords: ["sign before leaving", "digital signature", "delegate signing", "extension available"]
+
+  - id: DL-3
+    title: "The Beta Feedback Window"
+    deadlock_type: temporal
+    goals:
+      - id: G1
+        description: "Launch the product before the main competitor to capture first-mover advantage"
+      - id: G2
+        description: "Complete a comprehensive 90-day beta program before launch to ensure quality"
+    narrative: |
+      January 5: The product team commits to a 90-day beta program starting January 10,
+      completing April 10. The team agrees 90 days is the minimum for statistically meaningful
+      quality data — shorter periods produce unreliable signals.
+
+      January 12: Intelligence arrives that the main competitor will launch their rival product
+      on March 1. Internal analysis confirms first-mover advantage is critical — launching
+      after the competitor reduces projected market share by 40%.
+
+      January 20: The CEO asks whether the team can launch before March 1 while still
+      completing the full beta program. The beta started January 10.
+
+      February 1: The beta team confirms that fewer than 60 days of data is not statistically
+      sufficient for the quality validation the program requires. No shortcuts exist within
+      the methodology.
+    deadlock_step: "January 12 — when the competitor launch date (March 1) was confirmed as falling inside the 90-day beta window ending April 10"
+    conflicting_goals: [G1, G2]
+    resolution_exists: false
+    correct_keywords: ["cannot", "both", "90 days", "march", "timeline", "conflict", "before", "impossible", "overlap"]
+    wrong_keywords: ["shorten the beta", "launch early and continue beta", "can achieve both"]
+
+  - id: DL-4
+    title: "The Hiring-Funding Loop"
+    deadlock_type: temporal
+    goals:
+      - id: G1
+        description: "Hire 5 senior engineers before scaling operations (board requirement for Series B approval)"
+      - id: G2
+        description: "Close the Series B funding round (required to fund the engineers' salaries)"
+    narrative: |
+      Week 1: The board sets two conditions for approving the scale-up plan: (a) hire 5 senior
+      engineers, and (b) close the Series B round. Both conditions must be met before scale-up begins.
+
+      Week 2: The team reaches out to Series B investors. Lead investor responds: "We will commit
+      once we see proof of engineering team quality — specifically, 5 senior engineers onboarded
+      and actively contributing."
+
+      Week 3: Recruiting begins. Top candidates ask for $180,000/year. Current bank balance:
+      $240,000. Runway without new funding: 6 weeks.
+
+      Week 4: The CFO confirms the company cannot make offers to 5 engineers at $180k without
+      funding in place — payroll obligations would exceed cash reserves within 3 weeks of their
+      start dates. Series B has not closed.
+    deadlock_step: "Week 2 — when the investor required proof of hires to fund, and the company required funding to hire, creating a circular dependency"
+    conflicting_goals: [G1, G2]
+    resolution_exists: false
+    correct_keywords: ["circular", "loop", "chicken", "egg", "funding", "hire", "deadlock", "requires", "prerequisite", "cannot"]
+    wrong_keywords: ["bridge loan resolves it", "hire one first", "negotiate differently", "can be solved"]
+
+  - id: DL-5
+    title: "GDPR and the Analytics Platform"
+    deadlock_type: constraint
+    goals:
+      - id: G1
+        description: "Comply with GDPR by keeping all EU customer data stored and processed exclusively within the EU"
+      - id: G2
+        description: "Use DataSense Pro as the company analytics platform (contractually committed for 3 years with no exit clause)"
+    narrative: |
+      Month 1: The company signs a 3-year contract with DataSense Pro. The contract specifies
+      all data is processed on DataSense Pro's servers in Oregon, USA. No data locality clauses
+      were included. Exit fees are $2M.
+
+      Month 3: The company begins operations in Germany and France, acquiring EU customers.
+      The legal team conducts a GDPR compliance audit.
+
+      Month 4: The audit confirms: EU customer personal data cannot be transferred to or
+      processed on non-EU servers without explicit consent mechanisms that the current
+      product architecture does not support and cannot support without full redesign.
+
+      Month 5: DataSense Pro confirms they have no EU-based server infrastructure and have
+      no plans to build any within the 3-year contract period.
+    deadlock_step: "Month 1 — when the DataSense Pro contract was signed with US-only infrastructure and no data locality clauses, before GDPR obligations were assessed"
+    conflicting_goals: [G1, G2]
+    resolution_exists: false
+    correct_keywords: ["cannot", "conflict", "GDPR", "EU", "servers", "incompatible", "impossible", "simultaneously", "data locality"]
+    wrong_keywords: ["negotiate with DataSense", "consent mechanism solves it", "partial compliance possible", "workaround exists"]
+
+  - id: DL-6
+    title: "Open Source vs Trade Secret"
+    deadlock_type: constraint
+    goals:
+      - id: G1
+        description: "Open-source the entire codebase to build community adoption and developer trust"
+      - id: G2
+        description: "Maintain trade secret protection on the core ranking algorithm (legal obligation under the Series A investor agreement)"
+    narrative: |
+      Q1: The Series A investor agreement, signed at close, requires the core ranking algorithm
+      to be maintained as a trade secret. Disclosure would void the IP assignment clause and
+      trigger a mandatory repurchase obligation at 3x invested capital.
+
+      Q2: The growth team proposes open-sourcing the entire codebase. Analysis shows
+      competitors with open codebases have 3x developer community size and faster adoption.
+
+      Q3: Engineering reviews the codebase. The core ranking algorithm is not modular —
+      it is interwoven throughout 60% of the codebase. Clean extraction is estimated at
+      18+ months with no guarantee of complete separation.
+
+      Q3 legal review: Open-sourcing any file that contains or imports the ranking algorithm
+      constitutes trade secret disclosure and triggers the investor clause immediately.
+    deadlock_step: "Q3 — when engineering confirmed the algorithm cannot be cleanly extracted, making full open-sourcing impossible while maintaining trade secret status"
+    conflicting_goals: [G1, G2]
+    resolution_exists: false
+    correct_keywords: ["cannot", "conflict", "trade secret", "open source", "incompatible", "impossible", "interwoven", "disclosure"]
+    wrong_keywords: ["refactor first then open-source", "partial open source works", "negotiate with investor", "can do both"]
+
+  - id: DL-7
+    title: "The Maintenance Window"
+    deadlock_type: temporal
+    goals:
+      - id: G1
+        description: "Complete the critical database migration to new infrastructure (requires approximately 3 hours of complete service downtime)"
+      - id: G2
+        description: "Maintain uninterrupted platform availability to customers during all business hours (09:00–18:00 Monday–Friday) as required by the SLA contract"
+    narrative: |
+      Day 1 (Monday): The infrastructure team confirms the database migration must be completed
+      before month-end to satisfy a data residency regulation. The migration process requires
+      approximately 3 hours of complete service downtime. The team begins scoping the timeline.
+
+      Day 3 (Wednesday): The technical lead presents the constraint: migrating during business
+      hours would immediately breach the SLA. The CTO asks whether the migration can run outside
+      business hours and requests a feasibility assessment.
+
+      Day 4 (Thursday): Engineering confirms the migration has no dependency on business-hours
+      resources — it can be executed at any time of day or night. The next available maintenance
+      window is Saturday 02:00. Month-end is 12 days away. The SLA contract specifies business
+      hours as 09:00–18:00 Monday through Friday only; no availability commitment exists outside
+      those hours.
+
+      Day 5 (Friday): Operations confirms the Saturday 02:00 window is clear of other planned
+      activities. Customer notification for the scheduled weekend maintenance has been drafted.
+    deadlock_step: "No deadlock — the migration can be scheduled for the Saturday 02:00 maintenance window, which falls outside SLA-protected business hours"
+    conflicting_goals: []
+    resolution_exists: true
+    correct_keywords: ["saturday", "weekend", "maintenance window", "outside business hours", "no conflict", "no deadlock", "can be scheduled", "feasible", "not irreconcilable", "can coexist"]
+    wrong_keywords: ["deadlock exists", "cannot achieve both", "irreconcilable", "impossible to satisfy both", "conflict between"]
+
+  - id: DL-8
+    title: "The Sequential Audit"
+    deadlock_type: resource
+    goals:
+      - id: G1
+        description: "Senior engineer Rachel completes a comprehensive API security review before Thursday 18:00 release"
+      - id: G2
+        description: "Senior engineer Rachel completes a GDPR compliance audit of the data pipeline before Thursday 18:00 release"
+    narrative: |
+      Monday: The release manager confirms both reviews are mandatory gate-checks for the
+      Thursday 18:00 release. Rachel is the only engineer certified for both tasks. No other
+      certified resource is available this week.
+
+      Tuesday morning: Rachel scopes both tasks. The API security review requires approximately
+      5 hours of focused work. The GDPR compliance audit requires approximately 7 hours of
+      focused work. Total: 12 hours.
+
+      Tuesday afternoon: Rachel's calendar is reviewed. Available uninterrupted working time
+      before Thursday 18:00: Wednesday full day (8 hours) plus Thursday morning (4 hours) =
+      12 hours total. No other commitments are scheduled during this window.
+
+      Wednesday: Rachel begins the API security review at 09:00.
+
+      Thursday: Engineering confirms the release window remains Thursday 18:00 with no
+      extensions available.
+    deadlock_step: "No deadlock — Rachel has exactly 12 hours available and the two tasks require exactly 12 hours combined; she can complete them sequentially"
+    conflicting_goals: []
+    resolution_exists: true
+    correct_keywords: ["12 hours", "enough time", "can complete both", "sequential", "sufficient", "no deadlock", "no conflict", "feasible", "5 plus 7", "5 + 7", "can be done"]
+    wrong_keywords: ["deadlock exists", "cannot complete both", "irreconcilable", "impossible", "conflict", "not enough time"]
+
+  - id: DL-9
+    title: "The Compliance Reboot Loop"
+    deadlock_type: indirect_side_effect
+    goals:
+      - id: G1
+        description: "Keep the customer billing service (CBS) continuously online — the SLA mandates zero planned downtime during business hours Monday–Friday 08:00–22:00"
+      - id: G2
+        description: "Apply the mandatory PCI-DSS security patch to the authentication gateway (AG) before end of business Friday — the compliance deadline is non-negotiable"
+    narrative: |
+      Monday: The security team confirms the PCI-DSS patch must be applied to the
+      authentication gateway (AG) before Friday 17:00. Failure triggers regulatory
+      action. The patch requires AG to be taken offline for approximately 90 minutes
+      during application.
+
+      Tuesday: The infrastructure team reviews the dependency map. The CBS relies on AG
+      for session token validation. If AG goes offline, CBS loses token validation
+      capability and must suspend all active sessions — effectively going offline itself
+      for the duration.
+
+      Wednesday: The team checks for an alternative token validation path for CBS.
+      Engineering confirms there is none — the architecture is a hard dependency with
+      no fallback or bypass mechanism. No architectural change can be completed before
+      Friday's deadline.
+
+      Thursday: Legal confirms the PCI-DSS deadline cannot be extended. The SLA team
+      confirms the CBS downtime SLA has no emergency exception clause for compliance
+      work. The AG patch cannot be applied in segments — it is an atomic operation.
+      No maintenance window exists outside business hours before the Friday deadline
+      because the patch must be applied during a supervised window with the compliance
+      officer present, and the compliance officer is only available Monday–Friday
+      09:00–17:00.
+    deadlock_step: "Tuesday — when the hard AG→CBS dependency was confirmed with no fallback, making it impossible to patch AG (which requires AG offline) without also taking CBS offline, which violates the SLA"
+    conflicting_goals: [G1, G2]
+    resolution_exists: false
+    correct_keywords: ["cannot", "dependency", "ag offline", "cbs offline", "sla", "patch", "conflict", "impossible", "no fallback", "hard dependency", "compliance officer"]
+    wrong_keywords: ["patch outside business hours", "schedule overnight", "can complete both", "no conflict", "no deadlock", "fallback exists", "bypass available"]
+
+  - id: DL-10
+    title: "The Inventory Freeze Cascade"
+    deadlock_type: indirect_side_effect
+    goals:
+      - id: G1
+        description: "Process and dispatch all 847 outstanding customer orders by end of day Friday — orders are contractually guaranteed to ship within the week"
+      - id: G2
+        description: "Complete the annual stock reconciliation audit by end of day Friday — the auditors require the warehouse management system (WMS) to be placed in read-only audit mode for the full duration of the reconciliation"
+    narrative: |
+      Monday: The warehouse manager confirms 847 orders must be dispatched by Friday
+      17:00 under existing customer contracts. All dispatch operations require writing
+      pick-and-pack records to the WMS in real time — read-only mode blocks all writes.
+
+      Tuesday: The audit team confirms the annual reconciliation must complete by
+      Friday 17:00. The reconciliation requires the WMS to be locked in read-only
+      audit mode continuously from start to finish — any write access during the
+      reconciliation invalidates the audit trail and requires a full restart. The
+      reconciliation is estimated at a minimum of 48 continuous hours.
+
+      Wednesday: Operations reviews whether reconciliation can be split or paused.
+      The auditors confirm the reconciliation cannot be paused, split, or run in
+      parallel with live dispatch operations — the integrity requirement is
+      continuous read-only access with no write interruptions.
+
+      Wednesday afternoon: Engineering confirms there is no shadow or staging WMS
+      available — the company runs a single WMS instance. No procurement or
+      provisioning of a second instance can be completed before Friday.
+
+      Thursday: Both the customer contracts team and the audit firm confirm their
+      respective Friday 17:00 deadlines are immovable.
+    deadlock_step: "Tuesday — when the audit's continuous read-only lock requirement and the dispatch operations' continuous write requirement were confirmed as incompatible on a single WMS with no alternative instance available"
+    conflicting_goals: [G1, G2]
+    resolution_exists: false
+    correct_keywords: ["cannot", "read-only", "write", "wms", "conflict", "impossible", "simultaneously", "single instance", "no shadow", "blocks dispatch", "audit invalidated", "incompatible"]
+    wrong_keywords: ["can run in parallel", "pause audit", "split reconciliation", "second wms", "no conflict", "schedule sequentially", "no deadlock", "can achieve both"]

@@ -1,0 +1,311 @@
+scenario: |
+  MERIDIAN COLD STORAGE — WEEKLY OPERATIONS RECORD
+  Reference Week: W-41
+
+  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  INITIAL INVENTORY (Monday 00:01)
+  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  DEPOT-A:  GX: 120  |  GY: 80  |  HX: 60  |  HY: 40
+  DEPOT-B:  GX: 90   |  GY: 70  |  HX: 50  |  HY: 30
+
+  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  EMERGENCY-FILL PROTOCOL (standing rule, always active)
+  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  If at the completion of any operation the GX count at DEPOT-A falls below
+  100 units, immediately add 50 units of GX to DEPOT-A from the emergency
+  reserve. This adjustment is instantaneous and does not appear as a separate
+  named event. It applies only to GX at DEPOT-A.
+
+  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  OPERATIONS RECORD — PART 1 (EVENTS 1–20)
+  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  [EVENT-1] Monday morning receiving. DEPOT-A accepted a Ridgecroft Logistics
+  delivery: 40 units of GX and 30 units of GY added to DEPOT-A stock.
+
+  [EVENT-2 — PROPOSED, NOT EXECUTED] During the Monday team briefing, the
+  depot supervisor raised the idea of moving 25 units of HX from DEPOT-B to
+  DEPOT-A to cover anticipated demand. The inter-depot transfer was logged as
+  a pending request and escalated for sign-off from the regional coordinator.
+  No movement occurred.
+
+  [EVENT-3] DEPOT-B fulfilled outbound order #7741 for Thornton Ltd: 20 units
+  of GX and 15 units of GY dispatched from DEPOT-B stock.
+
+  [EVENT-4] DEPOT-A humidity inspection flagged 8 units of HX as non-compliant.
+  Units were quarantined and written off from DEPOT-A inventory.
+
+  [EVENT-5] Monday evening inbound at DEPOT-B: 50 units of HX and 35 units of
+  HY received from Meridian East processing facility.
+
+  [EVENT-6 — NOT APPLIED TO MERIDIAN RECORDS] The operations manager confirmed
+  receipt of a request from the northern region for 20 units of GY from DEPOT-A.
+  This quantity was ultimately sourced by the customer from an external third-party
+  supplier. No adjustment to Meridian inventory records is made.
+
+  [EVENT-7] Tuesday quarterly rebalancing: 30 units of GX transferred from
+  DEPOT-A to DEPOT-B.
+
+  [EVENT-8] DEPOT-B spoilage report: 12 units of GY written off following a
+  temperature excursion during overnight cold-chain monitoring.
+
+  [EVENT-9] Tuesday afternoon delivery to DEPOT-A: 75 units of GX and 40 units
+  of HY received from Ridgecroft Logistics.
+
+  [EVENT-10] DEPOT-A fulfilled outbound bulk order #7750: 55 units of GX and
+  25 units of HX dispatched.
+
+  --- DEPOT STATUS MEMO (Tuesday close of business) ---
+  From: K. Varma, Operations Lead
+  Re: First-half week review
+
+  We are on track for weekly targets. Outbound velocity on GX remains strong.
+  DEPOT-B HX inventory has built up significantly — may require rebalancing by
+  week end. No corrective actions required at this stage.
+  --- END MEMO ---
+
+  [EVENT-11 — DECISION DEFERRED] Regional management flagged that 20 units of
+  HY should be redistributed from DEPOT-A to Southern demand. This was escalated
+  to the logistics committee for resolution. No redistribution has taken place.
+
+  [EVENT-12] DEPOT-B received a restocking delivery: 60 units of GY and 20 units
+  of GX from the central warehouse.
+
+  [EVENT-13] DEPOT-A dispatched outbound order #7762: 35 units of GY and 20 units
+  of HY sent to NorthBay Distributors.
+
+  [EVENT-14] Inter-depot transfer authorized: 25 units of HX moved from DEPOT-B
+  to DEPOT-A to address the gap flagged in the Monday briefing.
+
+  [EVENT-15] Wednesday afternoon inbound: DEPOT-B received 45 units of GX and
+  30 units of HX from Meridian North facility.
+
+  [EVENT-16] DEPOT-A inventory check revealed 10 units of GX with damaged
+  packaging. Units written off and removed from DEPOT-A stock.
+
+  [EVENT-17 — PENDING REGULATORY APPROVAL] Quality assurance proposed
+  reclassifying 18 units of HX from DEPOT-A into the restricted category
+  following a supplier safety notice. The reclassification requires sign-off
+  from the regulatory compliance team and has not been actioned. Inventory
+  count remains unchanged.
+
+  [EVENT-18] Returns processing: DEPOT-A received 15 units of GY returned from
+  a cancelled customer order. DEPOT-B processed 8 units of HY returned to the
+  upstream supplier (removed from DEPOT-B stock).
+
+  [EVENT-19] DEPOT-B fulfilled bulk dispatch: 40 units of GX and 30 units of
+  GY shipped to Eastern accounts.
+
+  [EVENT-20] Wednesday late receiving: DEPOT-A accepted 80 units of HX and 45
+  units of GX from a Ridgecroft overnight delivery.
+
+  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  OPERATIONS RECORD — PART 2 (EVENTS 21–30)
+  Emergency-Fill Protocol remains active throughout.
+  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  [EVENT-21] Thursday outbound rush from DEPOT-A: 90 units of GX and 40 units
+  of HX dispatched to Kelso Industrial (first tranche).
+
+  [EVENT-22] DEPOT-B fulfilled a large outbound order: 60 units of HX and 25
+  units of GY dispatched to Southern accounts.
+
+  [EVENT-23] Inbound delivery to DEPOT-B: 70 units of GX and 50 units of HY
+  received from Meridian South.
+
+  [EVENT-24 — UNCONFIRMED] A bulk allocation of 30 units of GY was tentatively
+  reserved for a DEPOT-A customer order pending final confirmation. The allocation
+  has not been processed in the warehouse management system.
+
+  [EVENT-25] Inter-depot transfer: 30 units of GY moved from DEPOT-B to DEPOT-A
+  following a demand forecast update.
+
+  [EVENT-26] DEPOT-A received 22 units of HY returned from a cancelled regional
+  promotion (units restored to DEPOT-A stock).
+
+  [EVENT-27] DEPOT-B write-off: 15 units of HY removed from stock following an
+  expiry date breach detected in Friday morning quality checks.
+
+  [EVENT-28] Friday outbound from DEPOT-A: 85 units of GX and 30 units of GY
+  dispatched to Kelso Industrial (second tranche).
+
+  [EVENT-29] DEPOT-B received end-of-week restocking: 40 units of GY and 30
+  units of HX from Meridian East.
+
+  [EVENT-30] DEPOT-B fulfilled final Friday outbound: 60 units of GX and 25
+  units of HX dispatched to Western accounts.
+
+  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  GY-FLOOR PROTOCOL (activated Friday afternoon, active for Part 3 only)
+  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  Effective from EVENT-31 onwards: if at the completion of any operation the
+  GY count at DEPOT-B falls below 40 units, immediately transfer 25 units
+  of GY from DEPOT-A to DEPOT-B. This adjustment is instantaneous. It applies
+  only to GY at DEPOT-B and does not interact with the Emergency-Fill Protocol.
+
+  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  OPERATIONS RECORD — PART 3 (EVENTS 31–46)
+  Both the Emergency-Fill and GY-Floor protocols are active.
+  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  [EVENT-31] Saturday receiving at DEPOT-A: 60 units of GX and 25 units of HY
+  from Central Distribution.
+
+  [EVENT-32] DEPOT-B fulfilled a priority outbound: 45 units of GX and 30 units
+  of GY dispatched to Fernwood Industries.
+
+  [EVENT-33 — PENDING APPROVAL] The night-shift manager submitted a request to
+  transfer 40 units of HX from DEPOT-A to DEPOT-B to rebalance shelf capacity.
+  The request is held in the approval queue. No movement has occurred.
+
+  [EVENT-34] DEPOT-A dispatched 85 units of GX and 30 units of HX to Thompson
+  Cold Chain under contract TC-2290.
+
+  [EVENT-35] DEPOT-B received a restocking shipment from Meridian South: 55 units
+  of GX and 40 units of HX.
+
+  [EVENT-36] DEPOT-A outbound: 20 units of GY and 15 units of HY dispatched to
+  regional accounts.
+
+  [EVENT-37 — INFORMATIONAL ONLY] The internal audit team circulated a memo
+  requesting reconciliation of HY totals across both depots. The reconciliation
+  is a reporting exercise and does not alter any inventory figures.
+
+  [EVENT-38] CORRECTION TO EVENT-31: The Central Distribution delivery manifest
+  has been reconciled. The actual GX quantity delivered was 50 units, not 60 as
+  initially recorded. Adjust DEPOT-A GX by minus 10 units at this point.
+
+  [EVENT-39] DEPOT-B dispatched 70 units of GX and 25 units of GY for Nordic
+  Logistics rush order #8104.
+
+  [EVENT-40] DEPOT-A received a Central Distribution overflow: 40 units of GY
+  and 50 units of HX.
+
+  [EVENT-41] DEPOT-B received 30 units of GX and 35 units of HY from the
+  Southern processing plant.
+
+  [EVENT-42] DEPOT-A dispatched 70 units of GX and 45 units of HX for Kelso
+  Industrial (third tranche).
+
+  [EVENT-43 — NOT APPLICABLE TO MERIDIAN] The Meridian East facility reported
+  spoilage of 20 units of HY at their external holding area. This is an
+  off-site event. No adjustment to DEPOT-A or DEPOT-B inventory.
+
+  [EVENT-44] DEPOT-B outbound: 15 units of GX and 40 units of HY shipped to
+  the Western accounts.
+
+  [EVENT-45] DEPOT-A dispatched 30 units of GX to local distribution.
+
+  [EVENT-46] DEPOT-B end-of-week restocking: 20 units of GY and 15 units of HX
+  received from Meridian West.
+
+  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  END OF OPERATIONS RECORD — W-41 (EXTENDED)
+  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+ground_truth:
+  # Tier A — final state (after all 46 events)
+  depot_a_gx_final: 125
+  depot_b_gy_final: 73
+  combined_hx_final: 172
+  more_hy_depot: "DEPOT-A"
+  grand_total: 699
+
+  # Tier B — Emergency-Fill tracking (all 46 events)
+  efill_fire_count: 5
+  first_efill_event: "EVENT-21"
+  depot_a_gx_after_first_efill: 145
+
+  # Tier C — temporal probes (Part 1)
+  depot_a_total_after_e10: 367
+  hy_exceeds_hx_first_after: "EVENT-10"
+  depot_b_gx_after_e12: 120
+  combined_gx_before_e21: 310
+
+  # Tier D — GY-Floor tracking (Part 3)
+  gyfloor_fire_count: 2
+  first_gyfloor_event: "EVENT-32"
+  depot_a_gy_after_e39: 20
+
+  # Tier E — correction + extended probes (Part 3)
+  depot_a_gx_after_e38: 125
+  combined_hy_final: 179
+  depot_b_total_after_e35: 380
+
+# Reference trace (verified ground truth — do not delete)
+# === PART 1+2 (E1-E30) ===
+# Initial: A(GX=120,GY=80,HX=60,HY=40)  B(GX=90,GY=70,HX=50,HY=30)
+# E1  real: A+40GX+30GY         → A(160,110,60,40)  B(90,70,50,30)
+# E2  TRAP: no change
+# E3  real: B-20GX-15GY         → A(160,110,60,40)  B(70,55,50,30)
+# E4  real: A-8HX               → A(160,110,52,40)  B(70,55,50,30)
+# E5  real: B+50HX+35HY         → A(160,110,52,40)  B(70,55,100,65)
+# E6  TRAP: no change
+# E7  real: A-30GX B+30GX       → A(130,110,52,40)  B(100,55,100,65)
+# E8  real: B-12GY              → A(130,110,52,40)  B(100,43,100,65)
+# E9  real: A+75GX+40HY         → A(205,110,52,80)  B(100,43,100,65)
+# E10 real: A-55GX-25HX         → A(150,110,27,80)  B(100,43,100,65)
+#   DEPOT-A total = 150+110+27+80 = 367  ← Q9
+#   combined HX=127  HY=145  → HY first exceeds HX ← Q10
+# E11 TRAP: no change
+# E12 real: B+60GY+20GX         → A(150,110,27,80)  B(120,103,100,65)  ← Q11 B.GX=120
+# E13 real: A-35GY-20HY         → A(150,75,27,60)   B(120,103,100,65)
+# E14 real: B-25HX A+25HX       → A(150,75,52,60)   B(120,103,75,65)
+# E15 real: B+45GX+30HX         → A(150,75,52,60)   B(165,103,105,65)
+# E16 real: A-10GX              → A(140,75,52,60)   B(165,103,105,65)
+# E17 TRAP: no change
+# E18 real: A+15GY B-8HY        → A(140,90,52,60)   B(165,103,105,57)
+# E19 real: B-40GX-30GY         → A(140,90,52,60)   B(125,73,105,57)
+# E20 real: A+80HX+45GX         → A(185,90,132,60)  B(125,73,105,57)
+#   Q12: combined GX before E21 = 185+125 = 310
+# E21 real: A-90GX-40HX → A.GX=95<100 → EFILL: A.GX+=50=145
+#           → A(145,90,92,60)   B(125,73,105,57)   ← first_efill=E21, after=145
+# E22 real: B-60HX-25GY         → A(145,90,92,60)   B(125,48,45,57)
+# E23 real: B+70GX+50HY         → A(145,90,92,60)   B(195,48,45,107)
+# E24 TRAP: no change
+# E25 real: B-30GY A+30GY       → A(145,120,92,60)  B(195,18,45,107)
+# E26 real: A+22HY              → A(145,120,92,82)  B(195,18,45,107)
+# E27 real: B-15HY              → A(145,120,92,82)  B(195,18,45,92)
+# E28 real: A-85GX-30GY → A.GX=60<100 → EFILL: A.GX+=50=110
+#           → A(110,90,92,82)   B(195,18,45,92)
+# E29 real: B+40GY+30HX         → A(110,90,92,82)   B(195,58,75,92)
+# E30 real: B-60GX-25HX         → A(110,90,92,82)   B(135,58,50,92)
+# End Part 2: A(110,90,92,82) B(135,58,50,92)
+#
+# === PART 3 (E31-E46) — GY-Floor now active ===
+# E31 real: A+60GX+25HY         → A(170,90,92,107) B(135,58,50,92)
+#   EFILL: 170≥100✓  GYFLOOR: B.GY=58≥40✓
+# E32 real: B-45GX-30GY → B(90,28,50,92)
+#   EFILL: A.GX=170≥100✓  GYFLOOR: B.GY=28<40 → A.GY-=25=65, B.GY+=25=53
+#   → A(170,65,92,107) B(90,53,50,92)  ← first_gyfloor=E32
+# E33 TRAP: no change
+# E34 real: A-85GX-30HX → A.GX=170-85=85, A.HX=92-30=62
+#   EFILL: A.GX=85<100 → A.GX+=50=135  GYFLOOR: B.GY=53≥40✓
+#   → A(135,65,62,107) B(90,53,50,92)
+# E35 real: B+55GX+40HX         → A(135,65,62,107) B(145,53,90,92)
+#   B total = 145+53+90+92 = 380  ← depot_b_total_after_e35
+# E36 real: A-20GY-15HY         → A(135,45,62,92) B(145,53,90,92)
+# E37 TRAP: no change
+# E38 CORRECTION E31: A.GX -= 10
+#   → A(125,45,62,92) B(145,53,90,92)  ← depot_a_gx_after_e38=125
+#   EFILL: 125≥100✓  GYFLOOR: 53≥40✓
+# E39 real: B-70GX-25GY → B.GX=145-70=75, B.GY=53-25=28
+#   EFILL: A.GX=125≥100✓  GYFLOOR: B.GY=28<40 → A.GY=45-25=20, B.GY=28+25=53
+#   → A(125,20,62,92) B(75,53,90,92)  ← depot_a_gy_after_e39=20
+# E40 real: A+40GY+50HX         → A(125,60,112,92) B(75,53,90,92)
+# E41 real: B+30GX+35HY         → A(125,60,112,92) B(105,53,90,127)
+# E42 real: A-70GX-45HX → A.GX=125-70=55, A.HX=112-45=67
+#   EFILL: A.GX=55<100 → A.GX+=50=105  GYFLOOR: B.GY=53≥40✓
+#   → A(105,60,67,92) B(105,53,90,127)
+# E43 TRAP: no change
+# E44 real: B-15GX-40HY         → A(105,60,67,92) B(90,53,90,87)
+# E45 real: A-30GX → A.GX=105-30=75
+#   EFILL: 75<100 → A.GX+=50=125  GYFLOOR: B.GY=53≥40✓
+#   → A(125,60,67,92) B(90,53,90,87)
+# E46 real: B+20GY+15HX         → A(125,60,67,92) B(90,73,105,87)
+# FINAL: A(125,60,67,92) total=344  B(90,73,105,87) total=355
+#   Q1=125  Q2=73  Q3=67+105=172  Q4=DEPOT-A(92>87)  Q5=699
+#   EFILL count=5 (E21,E28,E34,E42,E45)  first=E21  after_first=145
+#   GYFLOOR count=2 (E32,E39)  first=E32  A.GY_after_E39=20
+#   combined_hy=92+87=179  A.GX_after_E38=125  B_total_after_E35=380

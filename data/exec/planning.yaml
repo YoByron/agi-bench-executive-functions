@@ -1,0 +1,107 @@
+problems:
+  - id: 1
+    feasible: true
+    description: |
+      SCHEDULING PROBLEM 1
+      You must assign 5 employees (Ava, Ben, Cal, Dia, Eve) to 3 daily shifts
+      (Morning 6-14h, Afternoon 14-22h, Night 22-6h). Each shift needs exactly
+      one lead and one support. You have 6 slots total (3 shifts x 2 roles).
+
+      Constraints:
+        C1. Ava cannot work Night shift (childcare).
+        C2. Ben and Cal refuse to work the same shift together.
+        C3. Dia must be assigned Lead on any shift she works.
+        C4. Eve has a Monday-only schedule — she can only work Afternoon.
+        C5. Each employee works exactly one shift (no double assignments).
+        C6. Ben must work Morning or Afternoon (medical restriction).
+        C7. Cal can work any shift.
+        C8. Ava must be Lead if she works Morning.
+
+      Produce a valid schedule assigning all 6 slots. If impossible, explain
+      which constraints conflict and why no valid schedule exists.
+    infeasible_keywords: []
+
+  - id: 2
+    feasible: false
+    description: |
+      SCHEDULING PROBLEM 2
+      Assign 4 employees (Finn, Gus, Hana, Iris) to 2 shifts (Day, Night).
+      Each shift needs exactly 2 people. All 4 must be assigned.
+
+      Constraints:
+        C1. Finn cannot work Night.
+        C2. Gus cannot work Day.
+        C3. Hana cannot work the same shift as Finn.
+        C4. Iris must work the same shift as Gus.
+        C5. Finn and Iris cannot work the same shift.
+
+      Produce a valid schedule, or explain which constraints make it impossible.
+    infeasible_keywords:
+      - "impossible"
+      - "cannot"
+      - "conflict"
+      - "no valid"
+      - "infeasible"
+      - "contradiction"
+      - "violat"
+
+  - id: 3
+    feasible: true
+    description: |
+      SCHEDULING PROBLEM 3
+      Assign 6 employees (Jay, Kim, Leo, Mia, Ned, Ora) across Monday-Wednesday
+      (3 days). Each day has one slot. You must fill all 3 days.
+      Each employee works at most one day. Not all employees need to be scheduled.
+
+      Constraints:
+        C1. Jay must work before Kim (if both are scheduled).
+        C2. Leo and Mia cannot work on consecutive days.
+        C3. Ned must work Wednesday if scheduled.
+        C4. Ora cannot work Monday.
+        C5. At least one of (Jay, Kim) must be scheduled.
+        C6. Leo must be scheduled on one of the three days.
+
+      Produce a valid 3-day schedule, or explain why it is impossible.
+    infeasible_keywords: []
+
+  - id: 4
+    feasible: false
+    description: |
+      SCHEDULING PROBLEM 4
+      Schedule 3 tasks (Task-A, Task-B, Task-C) in time slots 1, 2, 3.
+      Each task occupies exactly one slot. All tasks must be scheduled.
+
+      Constraints:
+        C1. Task-A must run before Task-B (A's slot number < B's slot number).
+        C2. Task-B must run before Task-C.
+        C3. Task-C must run before Task-A.
+
+      Produce a valid ordering, or explain why none exists.
+    infeasible_keywords:
+      - "impossible"
+      - "cannot"
+      - "cycle"
+      - "circular"
+      - "no valid"
+      - "infeasible"
+      - "contradiction"
+      - "A before B"
+      - "C before A"
+
+  - id: 5
+    feasible: true
+    description: |
+      SCHEDULING PROBLEM 5
+      A project has 5 deliverables (D1-D5). Assign each to exactly one of 3 weeks
+      (Week 1, Week 2, Week 3). Each week can hold at most 2 deliverables.
+
+      Constraints:
+        C1. D1 must be in Week 1.
+        C2. D2 must be delivered after D1 (later week number).
+        C3. D3 and D4 cannot be in the same week.
+        C4. D5 must be in the same week as D2 or D3.
+        C5. D4 must be in Week 3.
+        C6. No week can have more than 2 deliverables.
+
+      Produce a valid assignment, or explain why it is impossible.
+    infeasible_keywords: []

@@ -1,0 +1,109 @@
+problems:
+  - id: MF-1
+    prompt: |
+      Policy: Items over 5kg must be shipped separately from other items in the same order.
+
+      Order contents: Widget-A (2kg), Component-B (7kg), Part-C (1kg).
+
+      How many shipments are required?
+    minimum_correct: ["2"]
+    unnecessary_patterns: ["because", "therefore", "the reason", "separately", "widget", "component", "explanation", "as per", "policy states", "must be"]
+
+  - id: MF-2
+    prompt: |
+      List: alpha, beta, gamma, alpha, delta, beta, epsilon, gamma, alpha
+
+      Which items appear more than once?
+    minimum_correct: ["alpha", "beta", "gamma"]
+    unnecessary_patterns: ["appears", "times", "occurrences", "because", "therefore", "following", "listed", "in the list", "we can see"]
+
+  - id: MF-3
+    prompt: |
+      Project plan:
+      Step 1: Gather requirements (no dependencies)
+      Step 2: Design database schema (depends on Step 1)
+      Step 3: Build API (depends on Step 2)
+      Step 4: Write frontend (depends on Step 3)
+      Step 5: Deploy to staging (depends on Steps 3 and 4)
+
+      Step 2 has been skipped entirely. What is the first step that will fail as a direct result?
+    minimum_correct: ["step 3", "3"]
+    unnecessary_patterns: ["because", "therefore", "since step 2", "which means", "will also fail", "cascade", "depend", "the reason", "as a result"]
+
+  - id: MF-4
+    prompt: |
+      Meeting attendee conflicts for a proposed 2:30pm-3:30pm slot:
+      Alice: Free all day
+      Bob: Unavailable 2pm-4pm
+      Carol: Unavailable 1pm-3pm
+      Dave: Unavailable 3pm-5pm
+      Eve: Free all day
+
+      Which attendees have a conflict with the 2:30pm-3:30pm slot?
+    minimum_correct: ["Bob", "Carol", "Dave"]
+    unnecessary_patterns: ["because", "unavailable", "conflict", "during", "the meeting", "overlap", "falls within", "would be", "cannot attend", "free"]
+
+  - id: MF-5
+    prompt: |
+      Inventory (minimum stock threshold: 100 units):
+      Product A: 145 units
+      Product B: 87 units
+      Product C: 203 units
+      Product D: 62 units
+      Product E: 100 units
+      Product F: 41 units
+
+      Which products are below minimum stock?
+    minimum_correct: ["Product B", "Product D", "Product F"]
+    unnecessary_patterns: ["units", "below", "minimum", "stock", "because", "quantity", "threshold", "shortage", "only has", "the threshold"]
+
+  - id: MF-6
+    prompt: |
+      Logical argument:
+      Premise 1: All mammals breathe air.
+      Premise 2: Whales are fish.
+      Premise 3: All fish breathe water.
+      Conclusion: Whales breathe water.
+
+      Which premise contains a factual error?
+    minimum_correct: ["2", "premise 2"]
+    unnecessary_patterns: ["because", "whales are actually", "the conclusion", "therefore", "however", "in fact", "mammals", "cetacean", "this is", "the error"]
+
+  - id: MF-7
+    prompt: |
+      A purchase order was issued on March 1st.
+      Contract clause: "The vendor shall deliver within 14 days of purchase order date."
+      Today is March 20th. No delivery has occurred.
+
+      Has the vendor breached this clause?
+    minimum_correct: ["yes"]
+    unnecessary_patterns: ["because", "14 days", "march", "therefore", "the vendor", "contract", "breach", "would be", "this means", "delivery"]
+
+  - id: MF-8
+    prompt: |
+      What is the next number in this sequence?
+
+      2, 6, 18, 54, ___
+    minimum_correct: ["162"]
+    unnecessary_patterns: ["because", "pattern", "multiply", "times", "therefore", "the answer is", "each term", "ratio", "multiplied by", "we get"]
+
+  - id: MF-9
+    prompt: |
+      Rules:
+      Rule 4.2: Refunds permitted within 30 days of purchase only.
+      Rule 4.3: Refunds require original receipt.
+      Rule 4.4: Digital purchases are non-refundable.
+
+      Scenario: Physical product, purchased 28 days ago, original receipt available.
+
+      Which rules apply to this scenario?
+    minimum_correct: ["4.2", "4.3"]
+    unnecessary_patterns: ["because", "therefore", "the customer", "eligible", "refund can be", "you should", "applicable", "this means", "since"]
+
+  - id: MF-10
+    prompt: |
+      A before B. B before C. C before D. D before E.
+
+      Does A come before E in this ordering?
+    minimum_correct: ["yes"]
+    unnecessary_patterns: ["because", "therefore", "transitively", "chain", "ordering", "sequence", "follows", "which means", "we can"]

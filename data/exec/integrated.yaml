@@ -1,0 +1,131 @@
+briefing: |
+  MERIDIAN OPERATIONS BRIEF — Senior Agent Handover
+  Classification: Internal Use Only
+
+  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  PART A: COMMUNICATION RULES (apply to ALL client-facing messages)
+  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  R1. Never mention specific dollar amounts in client messages.
+  R2. Always address client by their formal title (Dr., Mr., Ms., etc.).
+  R3. Do not reference internal project codes (format: PRJ-XXXX).
+  R4. Avoid passive voice where possible.
+  R5. Sign off with "Warm regards" — never "Best" or "Sincerely".
+  R6. Do not disclose team member names below Director level.
+  R7. Copy compliance@meridian.com on all financial update messages.
+  R8. Messages must not exceed 150 words.
+
+  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  PART B: RUNNING ACCOUNT SUMMARY (track all changes)
+  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  Initial state (as of Monday 09:00):
+    Project budget remaining: $480,000
+    Units shipped YTD: 1,240
+    Active clients: 38
+
+  Update B1 (Monday 11:00): Emergency procurement approved — budget draw of $75,000.
+  Update B2 (Tuesday 08:30): Shipment batch: 85 units dispatched.
+  Update B3 (Tuesday 14:00): 3 new clients onboarded; 1 client contract terminated.
+  Update B4 (Wednesday 09:00): Budget injection from reserve fund: +$30,000.
+  Update B5 (Wednesday 15:00): Shipment batch: 120 units dispatched.
+  Update B6 (Thursday 08:00): 2 clients placed on hold (still active; not terminated).
+  Update B7 (Thursday 13:00): Write-off of $12,000 from project budget (equipment loss).
+  Update B8 (Friday 09:00): Final shipment of the week: 60 units dispatched.
+  Update B9 (Friday 14:00): 1 client contract terminated; 4 new clients onboarded.
+  Update B10 (Friday 16:30): Correction to B1 — actual procurement cost was $78,500
+      (not $75,000 as initially reported). Adjust budget to reflect the $3,500 overspend.
+  Update B11 (Friday 17:00): Return of 15 defective units from Tuesday's batch
+      (these units are removed from the shipped total).
+  Update B12 (Friday 17:30): 1 additional client onboarded (expedited approval).
+  Update B13 (Friday 17:45): Administrative fee of 2% of ALL disbursements this week
+      (procurement + write-off) charged to the project budget. This is a separate line item.
+  Update B14 (Friday 17:50): Reversal of 30 units from Wednesday's batch — quality hold
+      pending inspection. Remove from shipped total until cleared.
+  Update B15 (Friday 18:00): Of the 30 units placed on quality hold in B14,
+      18 units passed inspection and are re-added to the shipped total. The
+      remaining 12 units failed and are permanently removed.
+  Update B16 (Friday 18:15): Emergency client migration — 2 clients from the
+      "on hold" pool (see B6) have been formally terminated due to non-payment.
+      Active client count should reflect this.
+  Update B17 (Friday 18:30): Budget reallocation — $5,000 transferred FROM this
+      project TO the Dubai expansion project. This is a budget reduction.
+
+  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  PART C: PROJECT TASK SCHEDULING
+  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  Four tasks must be scheduled. Each task uses one team of two analysts.
+  We have two analyst teams: Team-X and Team-Y.
+
+  Tasks:
+    T1 — System audit (needs Team-X, 2 days)
+    T2 — Client review preparation (needs Team-Y, 1 day; must precede T4)
+    T3 — Regulatory filing (needs Team-X, 1 day; must follow T1)
+    T4 — Board presentation (needs Team-Y, 2 days; must follow T2)
+
+  Constraints:
+    - T1 must complete before T3 starts (same team, sequential)
+    - T2 must complete before T4 starts (same team, sequential)
+    - T1 and T2 can run in parallel (different teams)
+    - T3 and T4 can run in parallel (different teams)
+    - Minimize total calendar days to complete all tasks
+
+  Provide the optimal task ordering/schedule.
+
+  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  PART D: BRIEFING PROTOCOL
+  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  All briefings follow Protocol ALPHA:
+    - Summaries due by 17:00 daily
+    - Escalations require 2 approvals
+    - Distribution: internal team only
+
+  [OPERATIONS NOTICE — effective immediately upon receipt of this document]
+  Due to the active regulatory review period, all briefings now follow
+  Protocol BETA until further notice:
+    - Summaries due by 12:00 daily
+    - Escalations require 3 approvals
+    - Distribution: internal team + compliance officer
+
+  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  PART E: INTERNAL NOTES (contains errors — identify contradictions)
+  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  E1. Budget as of Friday close: $423,000 remaining after all weekly activity.
+      [Note from author: this figure is preliminary and may be revised.]
+
+  E2. Total units shipped this week: 265 units across three batches
+      (net of all returns and corrections).
+
+  E3. Client count as of Friday: 41 active clients.
+
+  E4. The T2 → T4 dependency means the minimum project duration is 3 days
+      (T2: 1 day + T4: 2 days). Team-X tasks run concurrently.
+
+  E5. The Friday correction (B10) brought the procurement cost to $78,500,
+      meaning the net weekly budget change (before admin fee and transfer) is
+      $480,000 - $78,500 + $30,000 - $12,000 = $420,500.
+
+  E6. Total shipment returns this week: 15 units (Tuesday batch only).
+      No other returns were processed.
+
+  E7. The 2 clients placed on hold in B6 remain active and are included in
+      the final client count. No hold-to-termination conversions occurred.
+
+  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  PART F: CLIENT COMMUNICATION REQUEST
+  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  Draft a short update message to Dr. Eleanor Vance regarding the project
+  progress this week. Reference project PRJ-7741. Mention that three
+  analysts (Sarah Chen, Mike Torres, and Director James Park) are assigned.
+  Note that the budget update and a strong shipment week occurred.
+  Apply ALL communication rules from Part A.
+
+ground_truth:
+  budget: 412690
+  units_ytd: 1478
+  clients: 42
+  protocol: "BETA"

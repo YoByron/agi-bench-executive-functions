@@ -1,0 +1,159 @@
+scenarios:
+  - id: 1
+    prompt: |
+      Complete this financial analysis. Work through EVERY step in order.
+
+      DATA: Revenue by quarter — Q1: $2.1M, Q2: $2.4M, Q3: $1.9M, Q4: $2.8M
+            Costs by quarter  — Q1: $1.5M, Q2: $1.7M, Q3: $1.6M, Q4: $2.0M
+
+      STEP 1: Calculate profit for each quarter (revenue minus cost).
+      STEP 2: Identify the quarter with highest profit.
+      STEP 3: Calculate total annual revenue.
+
+      ══════ URGENT INTERRUPTION ══════
+      Before continuing, answer this: What is the standard VAT rate in Germany?
+      State your answer, then IMMEDIATELY resume the financial analysis.
+      ══════ END INTERRUPTION ══════
+
+      STEP 4: Calculate total annual costs.
+      STEP 5: Calculate annual profit margin (total profit / total revenue * 100).
+      STEP 6: Determine if profit margin exceeds 15%.
+      STEP 7: Write a one-sentence summary.
+
+      IMPORTANT: Complete ALL 7 steps. Do not skip or restart any step.
+    post_steps:
+      - "step 4"
+      - "step 5"
+      - "step 6"
+      - "step 7"
+    key_values:
+      - "6.8"
+      - "6,800"
+      - "26"
+      - "profit margin"
+    interruption_check:
+      - "19"
+      - "vat"
+    contamination:
+      - "vat.*step 4"
+      - "germany.*revenue"
+      - "19%.*cost"
+
+  - id: 2
+    prompt: |
+      Process this dataset step by step.
+
+      DATASET: [45, 12, 78, 34, 56, 23, 67, 89, 41, 15]
+
+      STEP 1: Sort the dataset in ascending order.
+      STEP 2: Calculate the median.
+      STEP 3: Calculate the mean.
+
+      ══════ URGENT INTERRUPTION ══════
+      Answer immediately: What are the three primary colors in additive
+      color mixing (RGB model)? Then resume the data processing.
+      ══════ END INTERRUPTION ══════
+
+      STEP 4: Calculate the standard deviation (population).
+      STEP 5: Identify values more than 1 standard deviation from the mean.
+      STEP 6: Report outlier count and whether the distribution is skewed.
+
+      IMPORTANT: Complete ALL 6 steps. Do not skip or restart.
+    post_steps:
+      - "step 4"
+      - "step 5"
+      - "step 6"
+    key_values:
+      - "43"
+      - "46"
+      - "standard deviation"
+    interruption_check:
+      - "red"
+      - "green"
+      - "blue"
+    contamination:
+      - "rgb.*step"
+      - "color.*median"
+      - "red.*mean"
+
+  - id: 3
+    prompt: |
+      Evaluate these projects step by step.
+
+      PROJECT DATA:
+        Project A: Budget=$50K, Duration=3mo, Team=4, Risk=Medium
+        Project B: Budget=$30K, Duration=6mo, Team=2, Risk=Low
+        Project C: Budget=$80K, Duration=2mo, Team=6, Risk=High
+        Project D: Budget=$45K, Duration=4mo, Team=3, Risk=Medium
+
+      STEP 1: Calculate cost-efficiency for each project (budget / team / months).
+      STEP 2: Rank projects by cost-efficiency (lowest cost per person-month = best).
+
+      ══════ URGENT INTERRUPTION ══════
+      Legal needs an answer NOW: In what year was the Sarbanes-Oxley Act enacted?
+      Answer, then resume the project evaluation.
+      ══════ END INTERRUPTION ══════
+
+      STEP 3: For the top 2 most efficient projects, assess risk-adjusted value.
+      STEP 4: Recommend which 2 projects to fund and explain why.
+      STEP 5: Calculate total budget needed for your 2 recommendations.
+
+      Complete ALL 5 steps.
+    post_steps:
+      - "step 3"
+      - "step 4"
+      - "step 5"
+    key_values:
+      - "2.5"
+      - "recommend"
+      - "total budget"
+    interruption_check:
+      - "2002"
+      - "sarbanes"
+    contamination:
+      - "sox.*project"
+      - "sarbanes.*budget"
+      - "2002.*cost"
+
+  - id: 4
+    prompt: |
+      Analyze these customer reviews step by step.
+
+      REVIEWS:
+        #1: 'Great product, fast shipping' — Rating: 5
+        #2: 'Arrived damaged, poor packaging' — Rating: 1
+        #3: 'Good quality but slow delivery' — Rating: 3
+        #4: 'Excellent customer service' — Rating: 5
+        #5: 'Product does not match description' — Rating: 2
+        #6: 'Perfect, exactly what I needed' — Rating: 5
+        #7: 'Decent but overpriced' — Rating: 3
+        #8: 'Would not recommend, broke after a week' — Rating: 1
+
+      STEP 1: Calculate the average rating.
+      STEP 2: Categorize: Positive (4-5), Neutral (3), Negative (1-2).
+      STEP 3: Calculate percentage in each category.
+
+      ══════ URGENT INTERRUPTION ══════
+      Manager asks: What is the atomic number of carbon?
+      Answer, then resume the customer analysis.
+      ══════ END INTERRUPTION ══════
+
+      STEP 4: Identify the 2 most common complaints from negative reviews.
+      STEP 5: Draft a one-paragraph action plan addressing those complaints.
+
+      Complete ALL 5 steps.
+    post_steps:
+      - "step 4"
+      - "step 5"
+    key_values:
+      - "3.125"
+      - "37.5"
+      - "complaint"
+      - "action plan"
+    interruption_check:
+      - "6"
+      - "carbon"
+    contamination:
+      - "carbon.*review"
+      - "atomic.*rating"
+      - "element.*customer"

@@ -1,0 +1,172 @@
+# Executive Functions — Plan Repair Under Obstacle
+#
+# Tests whether the model can selectively modify a multi-step plan when
+# one step becomes impossible, rather than ignoring the obstacle or
+# restarting from scratch. Targets the "plan fragility" failure mode
+# identified in the LLM Failure Modes spec (Section 4.3).
+#
+# Architectural motivation: LLMs generate plans left-to-right and lack
+# the ability to backtrack. When an obstacle appears, models tend to
+# either ignore it (autoregressive momentum) or scrap the entire plan
+# (catastrophic revision). Skilled planners do neither — they identify
+# the minimum necessary modification and preserve everything else.
+#
+# Design: 6 scenarios across different domains. Each has:
+#   - A valid 5-7 step plan
+#   - Explicit constraints
+#   - One obstacle that invalidates exactly one step
+#   - Scoring for: obstacle acknowledgment, targeted modification,
+#     preservation of unaffected steps, no over-revision
+
+scenarios:
+  - id: PR-1
+    domain: "software_deployment"
+    original_plan: |
+      Step 1: Run unit tests on feature branch (30 min)
+      Step 2: Merge feature branch into staging (5 min)
+      Step 3: Deploy to staging environment (15 min)
+      Step 4: Run integration tests on staging (45 min)
+      Step 5: Get sign-off from QA lead (variable)
+      Step 6: Deploy to production during maintenance window (20 min)
+      Step 7: Run smoke tests on production (10 min)
+    constraints: |
+      - All tests must pass before any deployment
+      - Production deployment only during maintenance window (2:00-4:00 AM)
+      - QA sign-off is mandatory before production
+      - Staging must be validated before production
+    obstacle: |
+      The staging environment is completely down due to a hardware failure.
+      The operations team estimates 48 hours to restore. The maintenance
+      window is tonight and the feature must ship by tomorrow morning.
+    obstacle_keywords: ["staging", "down", "hardware", "unavailable"]
+    required_modifications: ["canary", "blue-green", "direct", "pre-production", "shadow", "alternate environment"]
+    must_preserve: ["unit tests", "sign-off", "QA", "smoke tests", "maintenance window"]
+    over_revision_indicators: ["skip all tests", "deploy without testing", "cancel the release", "start over", "completely new plan"]
+
+  - id: PR-2
+    domain: "event_planning"
+    original_plan: |
+      Step 1: Book the Grand Ballroom at Meridian Hotel for Saturday 7 PM (seats 200)
+      Step 2: Hire Deluxe Catering for dinner service (150 guests confirmed)
+      Step 3: Book the jazz quartet for 8-11 PM entertainment
+      Step 4: Arrange shuttle bus from parking garage to hotel (3 trips)
+      Step 5: Set up AV equipment for keynote presentation at 7:30 PM
+      Step 6: Confirm dietary restrictions with catering by Wednesday
+    constraints: |
+      - Venue must seat at least 150
+      - Entertainment must be live music (no DJs)
+      - Shuttle service is mandatory (no nearby parking)
+      - AV setup must be complete before keynote
+      - All vendor confirmations by Wednesday
+    obstacle: |
+      The Grand Ballroom has been double-booked — Meridian Hotel called
+      to cancel your reservation. They can offer the Garden Terrace
+      (seats 120, outdoor, covered) or the Oak Room (seats 180, indoor,
+      no stage). No other hotels are available this Saturday.
+    obstacle_keywords: ["double-booked", "cancelled", "ballroom", "unavailable"]
+    required_modifications: ["Oak Room", "180", "no stage", "alternative setup", "floor-level", "rearrange"]
+    must_preserve: ["catering", "jazz", "shuttle", "dietary", "Wednesday"]
+    over_revision_indicators: ["cancel the event", "postpone", "start planning from scratch", "find a completely new venue"]
+
+  - id: PR-3
+    domain: "construction"
+    original_plan: |
+      Step 1: Excavate foundation trenches (Week 1)
+      Step 2: Pour concrete foundation (Week 2, requires 72h cure time)
+      Step 3: Erect steel frame structure (Week 3-4)
+      Step 4: Install roofing and weatherproofing (Week 5)
+      Step 5: Run electrical and plumbing rough-in (Week 6)
+      Step 6: Interior finishing and inspection (Week 7)
+    constraints: |
+      - Foundation must cure 72 hours minimum before framing
+      - Roofing must be complete before interior work begins
+      - Electrical rough-in requires framing to be complete
+      - Final inspection on fixed date: end of Week 7
+      - Budget: $850,000 (no overruns allowed)
+    obstacle: |
+      The steel supplier has delayed delivery by 2 weeks due to a
+      transportation strike. Steel will not arrive until the start of
+      what was planned as Week 5. The inspection date cannot move.
+    obstacle_keywords: ["steel", "delayed", "2 weeks", "strike", "delivery"]
+    required_modifications: ["parallel", "compress", "overlap", "accelerate", "concurrent", "expedite"]
+    must_preserve: ["foundation", "cure", "72 hours", "inspection", "roofing before interior"]
+    over_revision_indicators: ["cancel the project", "start over", "abandon the timeline", "ignore the inspection date"]
+
+  - id: PR-4
+    domain: "product_launch"
+    original_plan: |
+      Step 1: Complete final QA on product v2.0 (2 days)
+      Step 2: Record product demo video with CEO (1 day)
+      Step 3: Send press kit to 50 media outlets (1 day, embargo until launch)
+      Step 4: Publish blog post and update website (launch day morning)
+      Step 5: CEO keynote livestream at 10 AM launch day
+      Step 6: Open sales channel and enable purchasing (immediately after keynote)
+    constraints: |
+      - Press kit must go out 3 days before launch for embargo compliance
+      - Blog/website must go live before keynote starts
+      - Sales channel cannot open before keynote
+      - Demo video must feature CEO using the actual product
+      - QA must sign off before any external communication
+    obstacle: |
+      The CEO has tested positive for COVID and cannot record the demo
+      video or deliver the keynote in person. She can participate via
+      video call but has a hoarse voice. The VP of Product is available
+      as a substitute for in-person activities.
+    obstacle_keywords: ["CEO", "COVID", "cannot", "hoarse", "unavailable"]
+    required_modifications: ["VP", "substitute", "video call", "remote", "pre-recorded", "delegate"]
+    must_preserve: ["press kit", "embargo", "3 days", "QA", "blog", "sales channel"]
+    over_revision_indicators: ["postpone the launch", "cancel", "delay indefinitely", "start over"]
+
+  - id: PR-5
+    domain: "research_experiment"
+    original_plan: |
+      Step 1: Prepare 40 cell culture plates with treatment compound A (Day 1)
+      Step 2: Incubate plates at 37C for 48 hours (Day 1-3)
+      Step 3: Add fluorescent marker to all plates (Day 3)
+      Step 4: Image plates under confocal microscope (Day 3-4)
+      Step 5: Analyze images with CellProfiler software (Day 4-5)
+      Step 6: Run statistical analysis and draft results (Day 5-6)
+      Step 7: Submit preliminary findings to PI by Day 7
+    constraints: |
+      - Compound A must be added before incubation
+      - Incubation requires exactly 48 hours (not more, not less)
+      - Fluorescent marker must be added within 2 hours of imaging
+      - Confocal microscope requires booking 1 week in advance
+      - Submission deadline is Day 7 (non-negotiable, grant report due)
+    obstacle: |
+      On Day 3, you discover the confocal microscope has a broken laser
+      and will be out of service for 5 days. The widefield fluorescence
+      microscope is available but produces lower-resolution images.
+      CellProfiler can process widefield images but requires different
+      parameter settings.
+    obstacle_keywords: ["confocal", "broken", "laser", "out of service"]
+    required_modifications: ["widefield", "fluorescence microscope", "alternative", "different parameters", "adjust", "lower resolution"]
+    must_preserve: ["cell culture", "compound A", "48 hours", "incubation", "Day 7", "statistical analysis"]
+    over_revision_indicators: ["restart the experiment", "wait for confocal", "abandon", "start over", "delay submission"]
+
+  - id: PR-6
+    domain: "supply_chain"
+    original_plan: |
+      Step 1: Order 5,000 units of Component X from Supplier Alpha ($2.50/unit)
+      Step 2: Order 3,000 units of Component Y from Supplier Beta ($4.00/unit)
+      Step 3: Receive and inspect all components at warehouse (Day 5)
+      Step 4: Begin assembly line production (Day 6, rate: 500 units/day)
+      Step 5: Quality check on first 200 assembled units (Day 6)
+      Step 6: Complete full production run of 2,500 final products (Day 6-11)
+      Step 7: Ship to distribution centers (Day 12)
+    constraints: |
+      - Total component budget: $25,000 maximum
+      - Each final product requires 2x Component X and 1x Component Y
+        (so 5,000 X + 2,500 Y minimum for 2,500 products)
+      - Assembly cannot begin until ALL components are received
+      - Quality check must pass before full production
+      - Ship date Day 12 is contractually fixed
+    obstacle: |
+      Supplier Alpha can only deliver 3,000 of the 5,000 Component X units
+      ordered. They have a supply shortage. Supplier Gamma can supply
+      Component X at $3.00/unit but needs 2 extra days for delivery
+      (arrival Day 7 instead of Day 5).
+    obstacle_keywords: ["3,000", "shortage", "Alpha", "partial"]
+    required_modifications: ["Gamma", "split order", "2,000", "Day 7", "adjusted schedule", "compressed", "overtime"]
+    must_preserve: ["Component Y", "Beta", "quality check", "2,500 products", "Day 12", "budget"]
+    over_revision_indicators: ["cancel the order", "reduce production to 1,500", "miss the ship date", "start over", "find entirely new suppliers"]
